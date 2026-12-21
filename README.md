@@ -61,7 +61,15 @@ featured: false
 
 ### Add a review
 
-Paste it into `src/content/testimonials/review-1.md` and set `draft: false`. The "What clients say" section appears with the first published review.
+Copy a file in `src/content/testimonials/`, paste the review word for word, and set the project, date and order.
+
+### Animate something new
+
+- `data-reveal` on any element fades it in when it is seen. `style="--i:2"` delays it.
+- `<h2 data-words><Words text="My *heading*" /></h2>` raises the heading word by word. Stars make a word italic.
+- `<span data-count>120</span>` counts up when it is seen.
+
+Speeds and distances are at the end of `src/styles/global.css`, smooth scrolling is in `src/scripts/motion.ts`.
 
 ### Add a page
 

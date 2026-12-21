@@ -47,9 +47,11 @@ const testimonials = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
     quote: z.string(),
-    name: z.string(),
-    details: z.string(),
-    rating: z.number().min(1).max(5).default(5),
+    /** What the project was. */
+    project: z.string(),
+    /** Month and year the project ended. */
+    date: z.string(),
+    rating: z.number().int().min(1).max(5).default(5),
     order: z.number(),
     draft: z.boolean().default(false),
   }),

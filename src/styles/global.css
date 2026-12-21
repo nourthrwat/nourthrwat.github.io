@@ -440,3 +440,61 @@ a:hover{color:var(--charcoal)}
 @media (max-width: 767px){html{scroll-padding-top:64px}.page-header{padding-block:56px 40px}}
 @media (max-width: 479px){.page-header_heading{font-size:36px;line-height:1.06}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:0.01ms!important}}
+
+/* ---------- motion ----------
+   Only applies when <html> has the "motion" class, which is not set for visitors
+   who prefer reduced motion or have JavaScript off. They see the finished page. */
+.lenis.lenis-smooth{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+
+.word{display:inline-block;clip-path:inset(-0.2em -0.25em -0.28em)}
+.word_inner{display:inline-block}
+
+@keyframes reveal{from{opacity:0;transform:translateY(40px)}}
+@keyframes word-up{from{transform:translateY(135%) rotate(4deg)}}
+@keyframes image-open{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes image-settle{from{scale:1.18}}
+@keyframes hero-open{from{clip-path:inset(100% -12px -12px 0)}to{clip-path:inset(0 -12px -12px 0)}}
+@keyframes line-draw{from{transform:scaleX(0)}}
+
+.motion{--ease-reveal:cubic-bezier(0.16,1,0.3,1)}
+.motion [data-reveal]:not(.is-in),.motion [data-count]:not(.is-in){opacity:0}
+.motion [data-count]{transition:opacity 300ms ease}
+.motion [data-reveal].is-in{animation:reveal 1.1s var(--ease-reveal) calc(var(--i,0) * 90ms) backwards}
+.motion [data-words]:not(.is-in) .word_inner{transform:translateY(135%)}
+.motion [data-words].is-in .word_inner{transform-origin:0 100%;animation:word-up 1.1s var(--ease-reveal) calc(var(--i) * 55ms) backwards}
+
+/* project cards open like a shutter while the picture settles */
+.motion .project-card.is-in .project-card_image{animation:image-open 1.3s var(--ease-reveal) calc(var(--i,0) * 90ms) backwards}
+.motion .project-card.is-in .project-card_image img{animation:image-settle 1.8s var(--ease-reveal) calc(var(--i,0) * 90ms) backwards}
+
+/* thin lines draw themselves */
+.motion .results_card.is-in .results_rule{transform-origin:0 50%;animation:line-draw 1.4s var(--ease-reveal) 300ms backwards}
+.motion .process_rail.is-in{transform-origin:0 50%;animation:line-draw 1.6s var(--ease-reveal) backwards}
+
+/* first screen: plays on load, without waiting for JavaScript */
+.motion .hero_heading .word_inner,.motion .page-header_heading .word_inner{transform-origin:0 100%;animation:word-up 1.2s var(--ease-reveal) calc(120ms + var(--i) * 65ms) backwards}
+.motion .hero_media{animation:hero-open 1.4s var(--ease-reveal) 150ms backwards}
+.motion .hero_image{animation:image-settle 2s var(--ease-reveal) 150ms backwards}
+.motion :is(.hero_text > .text-style-eyebrow,.hero_sub,.hero_actions,.hero_trust,.page-header > .text-style-eyebrow,.page-header_intro){animation:reveal 1.1s var(--ease-reveal) backwards}
+.motion .hero_sub,.motion .page-header_intro{animation-delay:420ms}
+.motion .hero_actions{animation-delay:520ms}
+.motion .hero_trust{animation-delay:640ms}
+
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:320ms}
+  /* answers open smoothly where the browser supports it */
+  @supports (interpolate-size: allow-keywords){
+    .faq_item{interpolate-size:allow-keywords}
+    .faq_item::details-content{height:0;overflow:clip;opacity:0;transition:height 480ms cubic-bezier(0.16,1,0.3,1),opacity 320ms ease,content-visibility 480ms allow-discrete}
+    .faq_item[open]::details-content{height:auto;opacity:1}
+  }
+}
+
+/* reviews */
+.testimonial-card{transition:border-color 240ms var(--ease),transform 480ms cubic-bezier(0.16,1,0.3,1)}
+.testimonial-card:hover{border-color:var(--ink);transform:translateY(-4px)}
+
+/* keeps the WhatsApp button visible on dark sections */
+.wa_button{box-shadow:0 0 0 1px rgba(255,255,255,0.22)}

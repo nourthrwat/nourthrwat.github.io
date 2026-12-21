@@ -1,4 +1,5 @@
 ---
+import Words from '../ui/Words.astro';
 import { Image } from 'astro:assets';
 import portrait from '../../assets/nour-portrait.jpg';
 import BookingButton from '../ui/BookingButton.astro';
@@ -24,9 +25,7 @@ const trust = [
         <div class="hero_content">
           <div class="hero_text">
             <p class="text-style-eyebrow">SEO · AEO · GEO for Arabic and English websites</p>
-            <h1 class="hero_heading">
-              Search visibility that <em class="text-style-italic">moves</em> businesses forward.
-            </h1>
+            <h1 class="hero_heading"><Words text="Search visibility that *moves* businesses forward." /></h1>
             <p class="text-size-large text-color-muted hero_sub">
               I help businesses strengthen their organic search presence and become more visible across Google, answer
               engines, and AI-powered discovery platforms.

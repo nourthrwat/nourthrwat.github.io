@@ -1,4 +1,5 @@
 ---
+import Words from '../ui/Words.astro';
 import { getCaseStudies } from '../../data/content';
 
 const results = (await getCaseStudies()).filter(({ data }) => data.showInResults);
@@ -8,16 +9,14 @@ const results = (await getCaseStudies()).filter(({ data }) => data.showInResults
   <div class="padding-global padding-section-medium padding-top-none">
     <div class="container-large">
       <div class="results_header">
-        <h2 class="heading-style-statement" id="results-heading">
-          Selected <em class="text-style-italic">results</em>
-        </h2>
+        <h2 class="heading-style-statement" id="results-heading" data-words><Words text="Selected *results*" /></h2>
       </div>
       <div class="results_grid">
         {
           results.map(({ data: { metric, summary, channel } }, index) => (
-            <article class="results_card">
+            <article class="results_card" data-reveal style={`--i:${index % 2}`}>
               <p class="results_value">
-                {metric.from && <><span class="results_from">{metric.from}</span><span class="results_arrow">→</span></>}{metric.prefix && <span class="results_affix">{metric.prefix}</span>}{metric.value}{metric.suffix && <span class="results_affix">{metric.suffix}</span>}
+                {metric.from && <><span class="results_from">{metric.from}</span><span class="results_arrow">→</span></>}{metric.prefix && <span class="results_affix">{metric.prefix}</span>}<span data-count data-from={metric.from}>{metric.value}</span>{metric.suffix && <span class="results_affix">{metric.suffix}</span>}
               </p>
               <span class="results_rule" aria-hidden="true" />
               <p class="results_desc">{summary}</p>

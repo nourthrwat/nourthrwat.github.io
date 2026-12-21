@@ -1,4 +1,5 @@
 ---
+import Words from '../ui/Words.astro';
 import Icon from '../ui/Icon.astro';
 
 const steps = [
@@ -33,13 +34,13 @@ const steps = [
   <div class="padding-global padding-section-large">
     <div class="container-large process">
       <div class="grid-12 section-header">
-        <h2 class="heading-style-h2 section-header_title">How we work together</h2>
+        <h2 class="heading-style-h2 section-header_title" data-words><Words text="How we work together" /></h2>
       </div>
-      <span class="process_rail" aria-hidden="true"><span class="process_rail-fill"></span></span>
+      <span class="process_rail" data-reveal aria-hidden="true"><span class="process_rail-fill"></span></span>
       <ol class="process_list">
         {
           steps.map(({ name, title, body, icon }, index) => (
-            <li class:list={['process_item', `is-${name}`]}>
+            <li class:list={['process_item', `is-${name}`]} data-reveal style={`--i:${index}`}>
               <div class="process_head">
                 <p class="process_number">{String(index + 1).padStart(2, '0')}</p>
                 <span class="process_icon"><Icon paths={icon} /></span>

@@ -60,6 +60,14 @@ const graph = {
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Turn animation on before the first paint. If the main script never arrives, show everything.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const root = document.documentElement;
+        root.classList.add('motion');
+        setTimeout(() => root.classList.contains('motion-ready') || root.classList.remove('motion'), 4000);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -88,5 +96,8 @@ const graph = {
     </main>
     <Footer />
     <WhatsAppButton />
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>

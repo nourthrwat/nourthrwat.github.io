@@ -1,4 +1,5 @@
 ---
+import Words from '../ui/Words.astro';
 import Icon from '../ui/Icon.astro';
 import { isReady } from '../../data/navigation';
 import { bookingHref } from '../../data/site';
@@ -13,10 +14,8 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
       <div class="grid-12 services_layout">
         <div class="services_aside">
           <div class="services_sticky">
-            <h2 class="heading-style-statement services_heading">
-              How I help businesses get <em class="text-style-italic">discovered</em>
-            </h2>
-            <nav class="services_index" aria-label="Services">
+            <h2 class="heading-style-statement services_heading" data-words><Words text="How I help businesses get *discovered*" /></h2>
+            <nav class="services_index" data-reveal aria-label="Services">
               {
                 services.map(({ id, title }, index) => (
                   <a class:list={['services_index-link', { 'is-active': index === 0 }]} href={`#service-${id}`}>

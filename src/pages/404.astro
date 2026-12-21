@@ -1,11 +1,12 @@
 ---
+import Words from '../components/ui/Words.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 ---
 
 <BaseLayout title="Page not found · Nour" description="This page doesn't exist." noindex>
   <PageHeader eyebrow="404" intro="The page may have moved, or the link may be wrong.">
-    This page is <em class="text-style-italic">invisible</em>.
+    <Words text="This page is *invisible*." />
   </PageHeader>
   <div class="padding-global">
     <div class="container-large" style="padding-bottom: 128px">

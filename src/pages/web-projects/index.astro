@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/ui/PageHeader.astro';
+import Words from '../../components/ui/Words.astro';
 import ProjectCard from '../../components/ui/ProjectCard.astro';
 import CallToAction from '../../components/ui/CallToAction.astro';
 import { getProjects } from '../../data/content';
@@ -50,13 +51,13 @@ const schema = [
     eyebrow="Web projects"
     intro="Websites I've built for companies in the Gulf, Egypt, Europe, North America and New Zealand."
   >
-    Web design and <em class="text-style-italic">development</em> projects
+    <Words text="Web design and *development* projects" />
   </PageHeader>
   <section aria-label="Projects">
     <div class="padding-global padding-section-large padding-top-none">
       <div class="container-large">
         <div class="projects_grid">
-          {projects.map((project, index) => <ProjectCard project={project} headingLevel="h2" eager={index < 3} />)}
+          {projects.map((project, index) => <ProjectCard project={project} index={index} headingLevel="h2" eager={index < 3} />)}
         </div>
       </div>
     </div>

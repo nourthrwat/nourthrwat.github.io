@@ -6,15 +6,17 @@ import Icon from './Icon.astro';
 interface Props {
   project: CollectionEntry<'projects'>;
   headingLevel?: 'h2' | 'h3';
+  /** Position in the grid, used to stagger the animation. */
+  index?: number;
   /** Load straight away. Use for cards visible without scrolling. */
   eager?: boolean;
 }
 
-const { project, headingLevel: Heading = 'h3', eager = false } = Astro.props;
+const { project, headingLevel: Heading = 'h3', index = 0, eager = false } = Astro.props;
 const { title, description, image, url } = project.data;
 ---
 
-<article class="project-card">
+<article class="project-card" data-reveal style={`--i:${index % 3}`}>
   <div class="project-card_image">
     <Image
       src={image}

@@ -1,0 +1,13 @@
+---
+/**
+ * Splits a heading into words so they can rise into place one by one.
+ * Put *stars* around a word to set it in the italic serif: "Selected *results*"
+ */
+interface Props {
+  text: string;
+}
+
+const words = Astro.props.text.split(' ').map((word) => word.match(/^(.*?)\*(.+?)\*(.*)$/) ?? ['', word, '', '']);
+---
+
+{words.map(([, before, italic, after], index) => <><span class="word"><span class="word_inner" style={`--i:${index}`}>{before}{italic && <em class="text-style-italic">{italic}</em>}{after}</span></span>{' '}</>)}
