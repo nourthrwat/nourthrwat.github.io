@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { bookingHref } from '../../data/site';
 
 interface Props {
@@ -14,4 +15,11 @@ const external = bookingHref.startsWith('http');
   class:list={['button', className]}
   href={bookingHref}
   target={external ? '_blank' : undefined}
-  rel={external ? 'noopener' : undefined}>{label}</a>
+  rel={external ? 'noopener' : undefined}
+>
+  <Icon
+    class="button_icon"
+    paths='<rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17"/><path d="M8 2.5v5"/><path d="M16 2.5v5"/>'
+  />
+  {label}
+</a>

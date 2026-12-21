@@ -498,3 +498,8 @@ a:hover{color:var(--charcoal)}
 
 /* keeps the WhatsApp button visible on dark sections */
 .wa_button{box-shadow:0 0 0 1px rgba(255,255,255,0.22)}
+
+/* calendar icon in the call buttons */
+.button_icon{display:block;flex:none;width:20px;height:20px}
+.button.is-small{gap:8px}
+.button.is-small .button_icon{width:16px;height:16px}
