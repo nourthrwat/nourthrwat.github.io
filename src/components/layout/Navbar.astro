@@ -1,0 +1,68 @@
+---
+import logo from '../../assets/logo.svg?url';
+import BookingButton from '../ui/BookingButton.astro';
+import { mainNav } from '../../data/navigation';
+
+const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefined);
+---
+
+<header class="navbar_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="navbar_container">
+        <a class="navbar_logo" href="/" aria-label="nur. home"><img src={logo} alt="" width="69" height="24" /></a>
+        <nav class="navbar_menu" aria-label="Main">
+          {mainNav.map(({ label, href }) => <a class="navbar_link" href={href} aria-current={current(href)}>{label}</a>)}
+        </nav>
+        <BookingButton class="is-small navbar_cta" />
+        <button class="navbar_menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
+          <span data-menu-label>Menu</span><span class="navbar_menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="navbar_sheet" id="mobile-menu" hidden>
+    <div class="padding-global">
+      <div class="container-large">
+        <nav aria-label="Mobile">
+          {
+            mainNav.map(({ label, href }) => (
+              <a class="navbar_sheet-link" href={href} aria-current={current(href)}>
+                {label} <span aria-hidden="true">→</span>
+              </a>
+            ))
+          }
+        </nav>
+        <div class="cta_group">
+          <BookingButton />
+          <p class="cta_note">Free · 30 minutes · No commitment</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.navbar_menu-button');
+  const sheet = document.getElementById('mobile-menu');
+  const label = document.querySelector('[data-menu-label]');
+
+  if (button && sheet && label) {
+    const setOpen = (open: boolean) => {
+      sheet.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Close' : 'Menu';
+    };
+    button.addEventListener('click', () => setOpen(Boolean(sheet.hidden)));
+    sheet.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !sheet.hidden) {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    window.matchMedia('(min-width: 992px)').addEventListener('change', (event) => event.matches && setOpen(false));
+  }
+</script>

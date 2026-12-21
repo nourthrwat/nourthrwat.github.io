@@ -1,0 +1,78 @@
+---
+import Icon from '../ui/Icon.astro';
+import { isReady } from '../../data/navigation';
+import { bookingHref } from '../../data/site';
+import { services } from '../../data/services';
+
+const number = (index: number) => String(index + 1).padStart(2, '0');
+---
+
+<section class="section_services" id="services">
+  <div class="padding-global padding-section-large">
+    <div class="container-large">
+      <div class="grid-12 services_layout">
+        <div class="services_aside">
+          <div class="services_sticky">
+            <h2 class="heading-style-statement services_heading">
+              How I help businesses get <em class="text-style-italic">discovered</em>
+            </h2>
+            <nav class="services_index" aria-label="Services">
+              {
+                services.map(({ id, title }, index) => (
+                  <a class:list={['services_index-link', { 'is-active': index === 0 }]} href={`#service-${id}`}>
+                    <span class="services_index-num">{number(index)}</span>
+                    {title}
+                  </a>
+                ))
+              }
+            </nav>
+          </div>
+        </div>
+        <div class="services_cards">
+          {
+            services.map(({ id, title, body, href, icon, highlight }, index) => {
+              // Until the service page exists, the card leads to the free call.
+              const ready = isReady(href);
+              return (
+                <a
+                  class:list={['service-card', { 'is-highlight': highlight }]}
+                  id={`service-${id}`}
+                  href={ready ? href : bookingHref}
+                >
+                  <span class="service-card_head">
+                    <span class="service-card_icon-box"><Icon class="service-card_icon" paths={icon} /></span>
+                    <span class="service-card_index">{number(index)}</span>
+                  </span>
+                  <h3 class="service-card_title">{title}</h3>
+                  <p class="service-card_body">{body}</p>
+                  <span class="service-card_foot">
+                    <span>{ready ? 'Learn more' : 'Talk about it on a free call'}</span>
+                    <Icon class="service-card_arrow" size={16} paths='<path d="M4 12L12 4"/><path d="M5.5 4H12v6.5"/>' />
+                  </span>
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Highlights the service in the side list that matches the card in view or under the pointer.
+  const links = [...document.querySelectorAll('.services_index-link')];
+  const cards = [...document.querySelectorAll('.service-card')];
+  const activate = (card: Element) => {
+    const active = cards.indexOf(card);
+    links.forEach((link, index) => link.classList.toggle('is-active', index === active));
+  };
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((entry) => entry.isIntersecting && activate(entry.target)),
+    { rootMargin: '-45% 0px -45% 0px' },
+  );
+  cards.forEach((card) => {
+    observer.observe(card);
+    card.addEventListener('mouseenter', () => activate(card));
+  });
+</script>

@@ -1,0 +1,16 @@
+---
+interface Props {
+  eyebrow?: string;
+  intro?: string;
+}
+
+const { eyebrow, intro } = Astro.props;
+---
+
+<header class="padding-global">
+  <div class="container-large page-header">
+    {eyebrow && <p class="text-style-eyebrow">{eyebrow}</p>}
+    <h1 class="page-header_heading"><slot /></h1>
+    {intro && <p class="text-size-large text-color-muted page-header_intro">{intro}</p>}
+  </div>
+</header>

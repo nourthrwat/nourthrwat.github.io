@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/home/Hero.astro';
+import Results from '../components/home/Results.astro';
+import Problem from '../components/home/Problem.astro';
+import Services from '../components/home/Services.astro';
+import Process from '../components/home/Process.astro';
+import CaseStudies from '../components/home/CaseStudies.astro';
+import WebProjects from '../components/home/WebProjects.astro';
+import Testimonials from '../components/home/Testimonials.astro';
+import Faq from '../components/home/Faq.astro';
+import CallToAction from '../components/ui/CallToAction.astro';
+import { faqs } from '../data/faqs';
+import { site } from '../data/site';
+
+const schema = [
+  {
+    '@type': 'FAQPage',
+    '@id': `${site.url}/#faq`,
+    mainEntity: faqs.map(({ question, answer }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={site.title} description={site.description} schema={schema}>
+  <Hero />
+  <Results />
+  <Problem />
+  <Services />
+  <Process />
+  <CaseStudies />
+  <WebProjects />
+  <Testimonials />
+  <Faq />
+  <CallToAction />
+</BaseLayout>

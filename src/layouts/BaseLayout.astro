@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import geist from '../assets/fonts/geist-latin.woff2?url';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppButton from '../components/layout/WhatsAppButton.astro';
+import { site, siteIsLive } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Path to a share image in /public. */
+  image?: string;
+  noindex?: boolean;
+  /** Extra structured data for this page. */
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, image = '/og.png', noindex = false, schema = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const shareImage = new URL(image, site.url).href;
+const personId = `${site.url}/#person`;
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.person,
+      alternateName: 'Nour',
+      jobTitle: 'SEO, AEO and GEO consultant',
+      url: `${site.url}/`,
+      address: { '@type': 'PostalAddress', addressLocality: 'Cairo', addressCountry: 'EG' },
+      knowsLanguage: ['ar', 'en'],
+      knowsAbout: [
+        'Search engine optimization',
+        'Answer engine optimization',
+        'Generative engine optimization',
+        'Web design',
+        'Social media advertising',
+      ],
+      sameAs: [site.linkedin, site.upwork].filter(Boolean),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      description: site.description,
+      publisher: { '@id': personId },
+      inLanguage: 'en',
+    },
+    ...schema,
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || !siteIsLive) && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Navbar />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppButton />
+  </body>
+</html>

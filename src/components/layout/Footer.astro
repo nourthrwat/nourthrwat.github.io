@@ -1,0 +1,39 @@
+---
+import logo from '../../assets/logo.svg?url';
+import { footerNav } from '../../data/navigation';
+import { site, whatsappUrl } from '../../data/site';
+
+const social = [
+  { label: 'Upwork', href: site.upwork },
+  { label: 'LinkedIn', href: site.linkedin },
+  { label: 'WhatsApp', href: whatsappUrl() },
+].filter((link) => link.href);
+---
+
+<footer class="footer_component">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="grid-12 footer_top">
+        <div class="footer_brand">
+          <img src={logo} alt="nur." width="81" height="28" />
+          <p class="text-size-small text-color-muted" style="max-width: 36ch">
+            SEO, AEO and GEO for Arabic and English websites. Based in Cairo, Egypt.
+          </p>
+        </div>
+        <nav class="footer_links" aria-label="Footer">
+          {footerNav.map(({ label, href }) => <a class="footer_link" href={href}>{label}</a>)}
+        </nav>
+        {
+          social.length > 0 && (
+            <nav class="footer_social" aria-label="Elsewhere">
+              {social.map(({ label, href }) => (
+                <a class="footer_link" href={href} target="_blank" rel="noopener">{label}</a>
+              ))}
+            </nav>
+          )
+        }
+      </div>
+      <div class="footer_bottom"></div>
+    </div>
+  </div>
+</footer>

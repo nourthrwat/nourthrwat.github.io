@@ -1,0 +1,26 @@
+---
+import { faqs } from '../../data/faqs';
+---
+
+<section class="section_faq">
+  <div class="padding-global padding-section-large padding-top-none">
+    <div class="container-large">
+      <div class="grid-12 faq_component section-divider">
+        <h2 class="heading-style-h2 faq_heading">Questions clients ask</h2>
+        <div class="faq_list">
+          {
+            faqs.map(({ question, answer }, index) => (
+              <details class="faq_item" name="faq" open={index === 0}>
+                <summary class="faq_question">
+                  <h3>{question}</h3>
+                  <span class="faq_icon" aria-hidden="true" />
+                </summary>
+                <div class="faq_answer"><p class="text-size-regular text-color-muted">{answer}</p></div>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

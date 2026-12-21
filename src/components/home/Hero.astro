@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/nour-portrait.jpg';
+import BookingButton from '../ui/BookingButton.astro';
+import Icon from '../ui/Icon.astro';
+
+const trust = [
+  {
+    label: 'Top Rated on Upwork',
+    icon: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
+  },
+  { label: '100% Job Success', icon: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>' },
+  {
+    label: '110+ projects delivered',
+    icon: '<rect x="3.5" y="7.5" width="17" height="12" rx="1"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3.5 12.5h17"/>',
+  },
+];
+---
+
+<section class="section_hero">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="hero_component">
+        <div class="hero_content">
+          <div class="hero_text">
+            <p class="text-style-eyebrow">SEO · AEO · GEO for Arabic and English websites</p>
+            <h1 class="hero_heading">
+              Search visibility that <em class="text-style-italic">moves</em> businesses forward.
+            </h1>
+            <p class="text-size-large text-color-muted hero_sub">
+              I help businesses strengthen their organic search presence and become more visible across Google, answer
+              engines, and AI-powered discovery platforms.
+            </p>
+            <div class="hero_actions">
+              <div class="cta_group">
+                <BookingButton label="Book a discovery call" />
+                <p class="cta_note">Free · 30 minutes · No commitment</p>
+              </div>
+              <a class="button is-secondary" href="#case-studies">Explore my work</a>
+            </div>
+          </div>
+          <ul class="hero_trust text-size-small text-weight-medium">
+            {trust.map(({ label, icon }) => <li class="hero_trust-item"><Icon class="hero_trust-icon" paths={icon} />{label}</li>)}
+          </ul>
+        </div>
+        <figure class="hero_media">
+          <Image
+            class="hero_image"
+            src={portrait}
+            alt="Portrait of Nour, SEO, AEO and GEO consultant, smiling in a black T-shirt"
+           
+            loading="eager"
+            fetchpriority="high"
+          />
+          <figcaption class="hero_caption">Nour · Cairo, Egypt</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

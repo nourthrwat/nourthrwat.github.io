@@ -1,0 +1,31 @@
+---
+import { getTestimonials } from '../../data/content';
+
+const testimonials = await getTestimonials();
+---
+
+{
+  testimonials.length > 0 && (
+    <section class="section_testimonials">
+      <div class="padding-global padding-section-large">
+        <div class="container-large">
+          <div class="grid-12 section-header">
+            <h2 class="heading-style-h2 section-header_title">What clients say</h2>
+          </div>
+          <div class="testimonials_grid">
+            {testimonials.map(({ data: { quote, name, details, rating } }, index) => (
+              <figure class:list={['testimonial-card', { 'is-dark': index % 3 === 1 }]}>
+                <p class="testimonial-card_stars" role="img" aria-label={`${rating} out of 5 stars`}>{'★'.repeat(Math.round(rating))}</p>
+                <blockquote class="testimonial-card_quote">{quote}</blockquote>
+                <figcaption class="testimonial-card_cite">
+                  <span class="text-size-small text-weight-medium">{name}</span>
+                  <span class="text-size-caption text-color-muted">{details}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

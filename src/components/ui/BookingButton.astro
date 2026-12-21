@@ -1,0 +1,17 @@
+---
+import { bookingHref } from '../../data/site';
+
+interface Props {
+  label?: string;
+  class?: string;
+}
+
+const { label = 'Get a free 30-minute call', class: className = '' } = Astro.props;
+const external = bookingHref.startsWith('http');
+---
+
+<a
+  class:list={['button', className]}
+  href={bookingHref}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}>{label}</a>

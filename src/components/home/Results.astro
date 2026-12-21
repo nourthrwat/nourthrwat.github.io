@@ -1,0 +1,31 @@
+---
+import { getCaseStudies } from '../../data/content';
+
+const results = (await getCaseStudies()).filter(({ data }) => data.showInResults);
+---
+
+<section class="section_results" id="results" aria-labelledby="results-heading">
+  <div class="padding-global padding-section-medium padding-top-none">
+    <div class="container-large">
+      <div class="results_header">
+        <h2 class="heading-style-statement" id="results-heading">
+          Selected <em class="text-style-italic">results</em>
+        </h2>
+      </div>
+      <div class="results_grid">
+        {
+          results.map(({ data: { metric, summary, channel } }, index) => (
+            <article class="results_card">
+              <p class="results_value">
+                {metric.from && <><span class="results_from">{metric.from}</span><span class="results_arrow">→</span></>}{metric.prefix && <span class="results_affix">{metric.prefix}</span>}{metric.value}{metric.suffix && <span class="results_affix">{metric.suffix}</span>}
+              </p>
+              <span class="results_rule" aria-hidden="true" />
+              <p class="results_desc">{summary}</p>
+              <p class="results_meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{channel}</span></p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

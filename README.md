@@ -1,0 +1,81 @@
+# nur. website
+
+Astro site for Nour. Needs Node 22.23.4 or newer.
+
+```
+npm install
+npm run dev       # work on it at http://localhost:4321
+npm run build     # type check, then build into dist/
+npm run preview   # look at the built site
+```
+
+## Hosting on GitHub Pages
+
+The site publishes itself: every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and puts it online.
+
+The repository must be named `nourthrwat.github.io`, and in its Settings → Pages, Source must be "GitHub Actions".
+
+### Connect your own domain later
+
+1. In the repository, open Settings → Pages, enter the domain under Custom domain, and add the DNS records GitHub asks for.
+2. In `src/data/site.ts`, change `url` to `https://yourdomain.com` and push. This also lets Google index the site, which is off while it runs on github.io.
+
+If you connect a domain here, your other GitHub Pages projects (such as Nina) move to that domain too, e.g. `yourdomain.com/Nina`.
+
+## Settings
+
+Links and contact details are in `src/data/site.ts`. The call buttons open WhatsApp until you add a Calendly link as `bookingUrl`.
+
+## Common updates
+
+| To change | Edit |
+| --- | --- |
+| Web projects | `src/content/projects/` |
+| Case studies and results | `src/content/case-studies/` |
+| Client reviews | `src/content/testimonials/` |
+| FAQ | `src/data/faqs.ts` |
+| Services | `src/data/services.ts` |
+| Menu and footer links | `src/data/navigation.ts` |
+| Colours, fonts, spacing | `src/styles/global.css` |
+| Homepage section order | `src/pages/index.astro` |
+
+### Add a web project
+
+1. Put a 1440 × 900 screenshot in `src/assets/projects/`.
+2. Copy a file in `src/content/projects/` and edit it:
+
+```
+---
+title: "Client name"
+description: "What you did, in one line."
+image: ../../assets/projects/client-name.jpg
+url: https://client.com
+industry: "Fintech"
+country: "Egypt"
+order: 17
+featured: false
+---
+```
+
+`featured: true` puts it on the homepage. Leave out `url` and the card has no link. `draft: true` hides it.
+
+### Add a review
+
+Paste it into `src/content/testimonials/review-1.md` and set `draft: false`. The "What clients say" section appears with the first published review.
+
+### Add a page
+
+Copy `src/pages/_page-template.astro` to a new name. The file name becomes the address: `about.astro` is `/about/`.
+
+These pages are already wired up. Create the file and its links appear on their own:
+
+| File in `src/pages/` | Where it gets linked |
+| --- | --- |
+| `about.astro` | Menu, footer |
+| `seo-case-studies.astro` | Homepage, footer |
+| `paid-ads-case-studies.astro` | Homepage, footer |
+| `services/seo-aeo-geo.astro` | Service card |
+| `services/web-design.astro` | Service card |
+| `services/social-media-ads.astro` | Service card |
+
+For any other page, add its link in `src/data/navigation.ts`.

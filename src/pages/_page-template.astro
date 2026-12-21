@@ -1,0 +1,22 @@
+---
+// Copy this file to start a new page, e.g. src/pages/about.astro → /about/
+// Files that start with an underscore are never published.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import CallToAction from '../components/ui/CallToAction.astro';
+---
+
+<BaseLayout title="Page title · Nour" description="One or two sentences for Google, about 150 characters.">
+  <PageHeader eyebrow="Eyebrow" intro="A short introduction.">
+    The page <em class="text-style-italic">heading</em>
+  </PageHeader>
+  <section class="padding-global">
+    <div class="container-large" style="padding-bottom: 128px">
+      <div class="prose">
+        <h2>Section heading</h2>
+        <p>Your text.</p>
+      </div>
+    </div>
+  </section>
+  <CallToAction />
+</BaseLayout>
