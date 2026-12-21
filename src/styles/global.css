@@ -65,13 +65,19 @@ a:hover{color:var(--charcoal)}
 .text-style-italic{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:1.1em;line-height:0.9;letter-spacing:-0.01em}
 
 /* buttons and links */
-.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:2px;font:500 16px/1 var(--font-sans);letter-spacing:-0.005em;text-decoration:none;white-space:nowrap;transition:background-color 140ms var(--ease),border-color 140ms var(--ease),color 140ms var(--ease)}
-.button:hover{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);border-radius:2px;font:500 16px/1 var(--font-sans);letter-spacing:-0.005em;text-decoration:none;white-space:nowrap;position:relative;isolation:isolate;overflow:hidden;--fill:var(--ink);--ease-button:cubic-bezier(0.22,1,0.36,1);transition:color 420ms var(--ease-button),border-color 420ms var(--ease-button)}
+/* on hover a second colour rises from the bottom edge; --fill sets that colour */
+.button::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--fill);transform:translateY(102%);transition:transform 600ms var(--ease-button)}
+.button:hover{border-color:var(--fill);color:var(--canvas)}
+.button:hover::before{transform:none}
+.button:hover .button_icon{transform:translateY(-1px) rotate(-8deg)}
 .button.is-small{min-height:40px;padding:0 16px;font-size:14px}
 .button.is-secondary{background:transparent;color:var(--ink);border-color:var(--silver-dark)}
-.button.is-secondary:hover{background:var(--surface);border-color:var(--ink);color:var(--ink)}
+.button.is-secondary{--fill:var(--surface)}
+.button.is-secondary:hover{border-color:var(--ink);color:var(--ink)}
 .button.is-inverse{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.button.is-inverse:hover{background:var(--canvas);border-color:var(--canvas);color:var(--ink)}
+.button.is-inverse{--fill:var(--canvas)}
+.button.is-inverse:hover{border-color:var(--canvas);color:var(--ink)}
 .cta_note{font-size:13px;line-height:1.45;letter-spacing:0.01em;color:var(--ink-soft)}
 .cta_group{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .text-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:16px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--silver-dark);transition:text-decoration-color 140ms var(--ease)}
@@ -500,6 +506,6 @@ a:hover{color:var(--charcoal)}
 .wa_button{box-shadow:0 0 0 1px rgba(255,255,255,0.22)}
 
 /* calendar icon in the call buttons */
-.button_icon{display:block;flex:none;width:20px;height:20px}
+.button_icon{display:block;flex:none;width:20px;height:20px;transition:transform 600ms cubic-bezier(0.22,1,0.36,1)}
 .button.is-small{gap:8px}
 .button.is-small .button_icon{width:16px;height:16px}
