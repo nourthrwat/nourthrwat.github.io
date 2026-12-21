@@ -1,0 +1,115 @@
+order: 2
+category: Content SEO
+title: "How a course platform with no blog grew organic search revenue by 245.76%"
+line: "Organic search revenue up 245.76%"
+description: >-
+  An Arabic course platform had no blog and about 20 clicks a day. 500+ articles and course page SEO took it to
+  about 830 a day and grew organic revenue 245.76%.
+number: "+245.76%"
+numberLabel: "organic search revenue, 2024 against 2023"
+cardLabel: organic search revenue
+industry: Online course platform
+country: Kuwait
+service: Arabic SEO and content
+timeline: "Sep 2023 to Feb 2025"
+role: Strategy, keyword research, content and technical SEO
+problem: >-
+  The platform sells Arabic courses, and Saudi Arabia and Egypt are its biggest search markets. In the first month
+  of the project it got 614 clicks from Google, about 20 a day, at an average position of 17.8.
+leaking: >-
+  There was no blog, so when someone searched for a topic the platform teaches, no page answered them. Nothing linked
+  topics to courses. Course pages were not written to rank, and Google had trouble crawling and indexing the site.
+approach: >-
+  Few people search for a course platform by name, but many search for what it teaches. I built a blog around those
+  topics and connected every cluster to a course.
+work:
+  - Mapped keyword clusters to the course each one should support
+  - "Built the blog from zero and published more than 500 articles"
+  - Fixed indexing and the sitemap, and improved site speed
+  - Rewrote course page titles, descriptions and copy
+  - Added internal links from articles to courses
+kept: >-
+  A library of more than 500 articles linked to the courses they support, a keyword map, optimised course pages
+  and a site Google can crawl.
+metrics:
+  - value: "20 → 830"
+    label: "Clicks a day, first month against five weeks from 9 October 2024"
+  - value: "141,000"
+    label: "Organic clicks in 16 months"
+  - value: "+141%"
+    label: "Organic sessions in 2024, while total site sessions fell 30.9%"
+  - value: "5% → 11%"
+    label: Organic search share of total revenue
+  - value: "96%"
+    label: "Of clicks from the top 1,000 queries were non-brand"
+resultsNote: >-
+  Revenue tracking started around May 2023, so the 245.76% compares a full 2024 with about seven and a half months
+  of 2023. Organic key events fell over the same period, and the data does not show why.
+differently: >-
+  Set up revenue and conversion tracking before the first article. A complete baseline would have made the revenue
+  comparison clean, and we would have seen early why conversions and revenue moved in opposite directions.
+heroChart:
+  type: bars
+  title: Monthly organic clicks
+  source: Google Search Console
+  note: Months without a label are approximate.
+  points:
+    - label: "Feb 2023"
+      value: 28
+      muted: true
+    - label: Mar
+      value: 75
+      muted: true
+    - label: Apr
+      value: 277
+      show: "277"
+      muted: true
+    - label: May
+      value: 450
+      muted: true
+    - label: Jun
+      value: 325
+      muted: true
+    - label: Jul
+      value: 434
+      muted: true
+    - label: Aug
+      value: 468
+      show: "468"
+      muted: true
+    - label: Sep
+      value: 450
+    - label: Oct
+      value: 669
+    - label: Nov
+      value: 997
+    - label: Dec
+      value: 1779
+    - label: "Jan 2024"
+      value: 3573
+    - label: Feb
+      value: 4556
+    - label: Mar
+      value: 7318
+      show: "7,318"
+heroCaption: >-
+  Monthly clicks, February 2023 to March 2024. Grey bars are the months before the project started in September
+  2023.
+resultsChart:
+  type: compare
+  title: Before and after
+  source: "Google Search Console and GA4"
+  labels:
+    - Before
+    - After
+  rows:
+    - label: Clicks, six months
+      before: "44,000"
+      after: "91,800"
+    - label: Impressions, six months
+      before: "1,860,000"
+      after: "4,260,000"
+    - label: Organic sessions, year
+      before: "7,346"
+      after: "17,721"
+resultsCaption: "Latest six months against the six before, and organic sessions in 2024 against 2023."

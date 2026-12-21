@@ -1,0 +1,90 @@
+order: 8
+category: E-commerce SEO
+title: "How a Saudi gold store grew organic sessions 54% in 60 days"
+line: "Organic sessions up 54% in 60 days"
+description: >-
+  A Saudi gold and jewellery store on Salla grew organic sessions 54% and clicks 46% in 60 days with rebuilt product
+  pages and one clean URL per page.
+number: "+54%"
+numberLabel: "organic sessions, November to December 2025"
+cardLabel: sessions
+industry: Gold and jewellery retailer
+country: Saudi Arabia
+service: Salla store SEO
+timeline: "Nov to Dec 2025"
+role: SEO, product pages, content and Google Ads setup
+problem: >-
+  The store had a real catalogue, a physical branch and more than twenty years in gold. Almost none of its buyers
+  arrived from search.
+leaking: >-
+  The same pages lived under two language paths, so each one competed with itself. Product pages had generic names
+  and descriptions, and nothing answered the questions a first-time gold buyer asks before spending.
+approach: >-
+  Fix the duplicate URLs first, because every new page makes that problem bigger. Then work on products and articles
+  together, so each article leads to something you can buy.
+work:
+  - Switched off the broken English version so each page had one URL
+  - "Rebuilt 81 product pages: keyword, name, title, description and copy"
+  - "Published 40 Arabic articles with FAQs and direct links to matching products"
+  - "Removed 3 failing posts and planned internal links across the store"
+  - Set up five Google Search campaigns, one per product family
+kept: >-
+  81 rebuilt product pages, 40 Arabic articles, an internal linking map, clean URLs and a structured Google Ads
+  account.
+metrics:
+  - value: "454 → 662"
+    label: Organic clicks a month
+  - value: "521 → 800"
+    label: Organic sessions a month
+  - value: "56,671 → 77,112"
+    label: Impressions a month
+  - value: "206 → 284"
+    label: Ranking keywords
+resultsNote: >-
+  The gains came from product, category and existing pages. The new articles were indexed but had not reached the
+  top pages yet. Average position moved from 7.70 to 9.21 as new terms entered at lower positions, and revenue tracking
+  stopped after the first month.
+differently: >-
+  Check revenue tracking every week. It stopped recording after the first month, so we could not compare sales.
+heroChart:
+  type: bars
+  title: "November against December 2025"
+  source: "Google Search Console, GA4 and Semrush"
+  legend:
+    - November
+    - December
+  points:
+    - label: Organic clicks
+      value: 662
+      show: "662"
+      previous: 454
+      previousShow: "454"
+    - label: Organic sessions
+      value: 800
+      show: "800"
+      previous: 521
+      previousShow: "521"
+    - label: Ranking keywords
+      value: 284
+      show: "284"
+      previous: 206
+      previousShow: "206"
+heroCaption: Clicks, sessions and ranking keywords in the two months of the project.
+resultsChart:
+  type: bars
+  title: Clicks to one page, before and after the URL fix
+  source: Google Search Console
+  points:
+    - label: Nov, first URL
+      value: 24
+      show: "24"
+      muted: true
+    - label: Nov, second URL
+      value: 21
+      show: "21"
+      muted: true
+    - label: Dec, one URL
+      value: 105
+      show: "105"
+resultsCaption: >-
+  The best content page earned 45 clicks across two URLs in November, then 105 on one URL in December.

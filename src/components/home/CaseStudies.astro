@@ -14,10 +14,10 @@ const studies = (await getCaseStudies()).filter(({ data }) => data.featured);
       </div>
       <div class="cases_grid">
         {
-          studies.map(({ data: { title, client, channel, metric } }, index) => (
+          studies.map(({ data: { title, client, channel, metric, study } }, index) => (
             <article class="case-card" data-reveal style={`--i:${index}`}>
               <p class="case-card_number">{metric.prefix}<span data-count>{metric.value}</span>{metric.suffix}</p>
-              <h3 class="heading-style-h4">{title}</h3>
+              <h3 class="heading-style-h4">{study ? <a class="case-card_link" href={`/seo-case-studies/${study}/`}>{title}</a> : title}</h3>
               <p class="text-size-small text-color-muted">{client}</p>
               <div class="case-card_foot"><span class="tag">{channel}</span></div>
             </article>

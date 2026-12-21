@@ -1,0 +1,89 @@
+order: 1
+category: Content SEO
+title: "How an online Arabic school went from 1,052 to 20,740 monthly search clicks"
+line: "Organic clicks up 1,871% in one year"
+description: >-
+  An online Arabic and Quran school grew from 1,052 to 20,740 organic clicks a month in one year, with 198 articles
+  built on 315 researched keywords.
+number: "+1,871%"
+numberLabel: "monthly organic clicks, February 2023 to February 2024"
+cardLabel: clicks a month
+industry: Online Arabic and Quran school
+country: United States
+service: SEO and content
+timeline: "Dec 2022 to Mar 2024"
+role: Strategy, technical SEO, content and reporting
+problem: >-
+  The school sold through a free-trial funnel but got almost nothing from search. December 2022, the first month
+  we measured, brought in 953 organic clicks.
+leaking: >-
+  WordPress was running on default SEO settings, demo posts were still live, and the blog had no structure or internal
+  links. There was no Search Console or analytics, so nobody could see what was working. Demand in this niche also
+  spikes once a year around a religious season, and the site ranked for nothing going into it.
+approach: >-
+  Fix the foundation first, then publish faster than any competitor. I picked keywords we could win, not the biggest
+  ones, and planned seasonal content well before the peak.
+work:
+  - >-
+    Connected Search Console and GA4, set up the SEO plugin, removed unused plugins and demo posts
+  - Rebuilt the blog categories and added an internal linking system
+  - "Researched 315 keywords and published 198 articles, led by Quran and Arabic topics"
+  - Built a seasonal keyword plan months ahead of the peak
+kept: >-
+  A working measurement setup, a clean blog structure, an internal linking system, an on-page checklist, the full
+  keyword research, a seasonal content plan and a monthly report template.
+metrics:
+  - value: "1,052 → 20,740"
+    label: "Monthly organic clicks (Feb 2023 to Feb 2024)"
+  - value: "62,504"
+    label: "Clicks in the best month, March 2024"
+  - value: "180,808"
+    label: "Organic clicks, from 19.5M impressions in 16 months"
+  - value: "9.9 → 7.2"
+    label: "Average position, 28 days to 19 March 2024"
+  - value: "81%"
+    label: Of sampled clicks came from non-brand searches
+resultsNote: >-
+  March 2024 sits inside the yearly peak and a Google core update, so I use February against February as the fair
+  comparison. We had no enrolment data for this period.
+differently: >-
+  Connect tracking on day one. We lost the first two months of data, and with a change log from the start we could
+  tie each result to the change behind it.
+heroChart:
+  type: bars
+  title: Monthly organic clicks
+  source: Google Search Console
+  points:
+    - label: "Dec 2022"
+      value: 953
+      show: "953"
+      muted: true
+    - label: "Feb 2023"
+      value: 1052
+      show: "1,052"
+      muted: true
+    - label: "Feb 2024"
+      value: 20740
+      show: "20,740"
+    - label: "Mar 2024"
+      value: 62504
+      show: "62,504"
+heroCaption: >-
+  Organic clicks in four months of the project: the first on record, the same month a year apart, and the seasonal
+  peak.
+resultsChart:
+  type: compare
+  title: "Last 28 days against the 28 days before"
+  source: "Google Search Console, to 19 March 2024"
+  labels:
+    - Before
+    - After
+  rows:
+    - label: Organic clicks
+      before: "18,800"
+      after: "51,500"
+    - label: Average position
+      before: "9.9"
+      after: "7.2"
+      hint: lower is better
+resultsCaption: "Clicks and average position before and after, for the 28 days ending 19 March 2024."

@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Chart from './Chart.astro';
+import StatNumber from '../ui/StatNumber.astro';
+
+interface Props {
+  study: CollectionEntry<'seoCaseStudies'>;
+  index?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { study, index = 0, headingLevel: Heading = 'h3' } = Astro.props;
+const { number, cardLabel, line, industry, country, service, category, heroChart } = study.data;
+---
+
+<a class="cs-card" href={`/seo-case-studies/${study.id}/`} data-category={category} data-reveal style={`--i:${index % 3}`}>
+  <span class="cs-card_media" aria-hidden="true"><Chart chart={heroChart} compact /></span>
+  <span class="cs-card_body">
+    <span class="cs-card_stat"><span class="cs-card_number"><StatNumber value={number} /></span><span class="cs-card_label">{cardLabel}</span></span>
+    <Heading class="cs-card_title">{line}</Heading>
+    <span class="cs-card_meta">{industry} · {country}</span>
+    <span class="cs-card_foot">
+      <span class="tag">{service}</span>
+      <span class="cs-card_read">Read the case study <span aria-hidden="true">→</span></span>
+    </span>
+  </span>
+</a>

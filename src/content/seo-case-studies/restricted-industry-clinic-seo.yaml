@@ -1,0 +1,81 @@
+order: 3
+category: Local SEO
+title: "How a clinic in a restricted category earned 120K organic clicks in 8 months"
+line: "120K organic clicks in 8 months"
+description: >-
+  A mental health and addiction clinic in Kuwait earned 120K organic clicks in eight months with structured data,
+  service pages and local SEO.
+number: "120K"
+numberLabel: organic clicks in eight months
+cardLabel: organic clicks
+industry: Mental health and addiction clinic
+country: Kuwait
+service: SEO in a restricted category
+timeline: "Aug 2024 to Apr 2025"
+role: Technical SEO, content, local SEO and Google Ads
+problem: >-
+  Search marketing is restricted in this category, so the clinic could not rely on ads alone. In the first month
+  it got 628 clicks from Google.
+leaking: >-
+  95% of local discovery came from a phone, so the site and the Google profile had to work on a small screen first.
+  Google also had little to confirm what the clinic was, what it offered and who stood behind the content.
+approach: >-
+  Build trust first, then coverage. I described the clinic, its services and its doctors to Google in structured
+  data, then added pages for the services and places people search for.
+work:
+  - >-
+    Added three layers of schema: the clinic, its medical services, and authors tied to verified doctor profiles
+  - Built service pages and pillar content in the first two months
+  - Added commercial and location pages, then FAQs around low-competition searches
+  - Worked on local search and the Google Business Profile alongside the site
+kept: >-
+  A structured data setup tied to real doctor profiles, service and location pages, an FAQ library and an active
+  Google Business Profile.
+metrics:
+  - value: "628 → 12,000"
+    label: "Organic clicks, month 1 against month 5"
+  - value: "14.9K → 103K"
+    label: Clicks, last quarter against the one before
+  - value: "4.28M"
+    label: Impressions in eight months
+  - value: "320"
+    label: "Calls from the Google profile, plus 222 direction requests, August to January"
+resultsNote: >-
+  Google Ads ran in two bursts. From mid December 2024 to March 2025 ad spend was zero, so the month 5 result came
+  with no ads running. Average position slipped from 8.4 to 8.7 in the last quarter while clicks grew almost seven
+  times.
+differently: >-
+  Track enquiries from the first month. We can show clicks, calls and direction requests, but not how many people
+  went on to get help.
+heroChart:
+  type: bars
+  title: Organic clicks per quarter
+  source: Google Search Console
+  points:
+    - label: "Previous 3 months"
+      value: 14900
+      show: "14.9K"
+      muted: true
+    - label: "Last 3 months"
+      value: 103000
+      show: "103K"
+heroCaption: The last three months of the project against the three months before.
+resultsChart:
+  type: compare
+  title: "Month 1 against month 5"
+  source: Google Search Console
+  labels:
+    - "Month 1"
+    - "Month 5"
+  rows:
+    - label: Organic clicks
+      before: "628"
+      after: "12,000"
+    - label: Impressions
+      before: "55,400"
+      after: "384,000"
+    - label: Average position
+      before: "10.9"
+      after: "7.5"
+      hint: lower is better
+resultsCaption: "13 August to 13 September 2024 against 26 December 2024 to 27 January 2025."

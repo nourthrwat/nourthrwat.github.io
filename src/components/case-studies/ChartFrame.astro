@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import Chart from './Chart.astro';
+
+interface Props {
+  chart: CollectionEntry<'seoCaseStudies'>['data']['heroChart'];
+  caption: string;
+  class?: string;
+  size?: 'hero' | 'results';
+}
+
+const { chart, caption, class: className, size = 'hero' } = Astro.props;
+---
+
+<figure class:list={['frame', className]} data-reveal>
+  <div class:list={['frame_box', `is-${size}`]}>
+    <Chart chart={chart} />
+    <button class="frame_zoom" type="button" aria-label={`Enlarge chart: ${chart.title}`}>
+      <Icon size={16} paths='<path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L9 7"/><path d="M6.5 13.5h-4v-4"/><path d="M2.5 13.5L7 9"/>' />
+      <span>Enlarge</span>
+    </button>
+  </div>
+  <figcaption class="frame_caption">{caption}</figcaption>
+</figure>

@@ -1,0 +1,91 @@
+---
+/**
+ * Charts for the case studies, drawn from the numbers in src/content/seo-case-studies.
+ * `compact` is the small version used on cards.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  chart: CollectionEntry<'seoCaseStudies'>['data']['heroChart'];
+  compact?: boolean;
+}
+
+const { chart, compact = false } = Astro.props;
+const number = (text: string) => Number(text.replace(/[^\d.]/g, ''));
+const percent = (value: number, max: number) => `${Math.max((value / max) * 100, value > 0 ? 0.6 : 0).toFixed(2)}%`;
+const max =
+  chart.type === 'compare' ? 0 : Math.max(...chart.points.flatMap((p) => [p.value, 'previous' in p ? (p.previous ?? 0) : 0]));
+---
+
+<div class:list={['chart', `is-${chart.type}`, { 'is-compact': compact, 'is-dense': chart.type === 'bars' && chart.points.length > 8 }]}>
+  {
+    !compact && (
+      <div class="chart_head">
+        <p class="chart_title">{chart.title}</p>
+        {chart.type === 'bars' && chart.legend && (
+          <p class="chart_legend"><span class="is-before">{chart.legend[0]}</span><span>{chart.legend[1]}</span></p>
+        )}
+        {chart.type === 'compare' && (
+          <p class="chart_legend"><span class="is-before">{chart.labels[0]}</span><span>{chart.labels[1]}</span></p>
+        )}
+      </div>
+    )
+  }
+  {
+    chart.type === 'bars' && (
+      <ol class="chart_plot">
+        {chart.points.map((point, index) => (
+          <li class="chart_column" style={`--i:${index}`}>
+            <span class="chart_bars">
+              {point.previous !== undefined && (
+                <span class="chart_bar is-before" style={`height:${percent(point.previous, max)}`}>
+                  {point.previousShow && <span class="chart_value">{point.previousShow}</span>}
+                </span>
+              )}
+              <span class:list={['chart_bar', { 'is-before': point.muted }]} style={`height:${percent(point.value, max)}`}>
+                {point.show && <span class="chart_value">{point.show}</span>}
+              </span>
+            </span>
+            <span class="chart_label">{point.label}</span>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+  {
+    chart.type === 'horizontal' && (
+      <ul class="chart_rows">
+        {chart.points.map((point, index) => (
+          <li class="chart_row" style={`--i:${index}`}>
+            <span class="chart_row-label">{point.label}</span>
+            <span class="chart_track"><span class="chart_line" style={`width:${percent(point.value, max)}`} /></span>
+            <span class="chart_row-value">{point.show}</span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    chart.type === 'compare' && (
+      <ul class="chart_rows">
+        {chart.rows.map(({ label, before, after, hint }, index) => {
+          const rowMax = Math.max(number(before), number(after));
+          return (
+            <li class="chart_pair" style={`--i:${index}`}>
+              <span class="chart_row-label">{label}{hint && <small> ({hint})</small>}</span>
+              {[before, after].map((value, side) => (
+                <span class="chart_pair-line">
+                  <span class="chart_track">
+                    <span class:list={['chart_line', { 'is-before': side === 0 }]} style={`width:${percent(number(value), rowMax)}`} />
+                  </span>
+                  <span class="chart_row-value">{value}</span>
+                </span>
+              ))}
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+  {!compact && <p class="chart_source">Source: {chart.source}.{chart.note && ` ${chart.note}`}</p>}
+</div>

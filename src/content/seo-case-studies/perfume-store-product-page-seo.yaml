@@ -1,0 +1,122 @@
+order: 9
+category: E-commerce SEO
+title: "How a Saudi perfume store grew search impressions by 608.8%"
+line: "Search impressions up 608.8%"
+description: >-
+  A Saudi perfume store was found only by people who knew its name. 118 rewritten product pages in 24 days grew
+  search impressions 608.8% in a year.
+number: "+608.8%"
+numberLabel: "search impressions, September 2023 to September 2024"
+cardLabel: impressions
+industry: Perfume retailer
+country: Saudi Arabia
+service: Product page SEO
+timeline: "Aug 2023 to 2024"
+role: Keyword mapping, product copy, schema and indexing
+problem: >-
+  Shoppers who knew the brand found the store. Shoppers looking for a perfume did not. Searches with the brand name
+  brought 95.7% of all query clicks.
+leaking: >-
+  Product pages had no descriptions written for search, no meta titles, no image alt text and no structured data.
+  Google had nothing to match a product search against. Six competitors I reviewed had the same gaps, so there was
+  room to move first.
+approach: >-
+  Treat the catalogue as one template and apply it to every product. Fixing a few best sellers would have left most
+  of the store invisible, and the busiest season was weeks away.
+work:
+  - "Mapped 124 products to the words shoppers type"
+  - "Rewrote and published 118 product pages in 24 days"
+  - "Added meta titles and descriptions to 123 pages"
+  - "Added product schema to 119 pages"
+  - Tracked publishing, schema and indexing for each product in one sheet
+kept: >-
+  A keyword map for the full catalogue, new copy on 118 product pages, product schema on 119 and a tracking sheet
+  with one row per product.
+metrics:
+  - value: "23,014 → 163,118"
+    label: Monthly impressions, September against September
+  - value: "4,521 → 6,031"
+    label: Monthly clicks, September against September
+  - value: "14.7% → 23.1%"
+    label: Product pages, share of organic clicks
+  - value: "384,949"
+    label: "Product snippet impressions, January 2024 to May 2025"
+resultsNote: >-
+  In October 2024 the product pages moved to new URLs, and daily impressions fell from 5,437 to 1,245 in the same
+  month. The timing fits, but the data alone does not prove the cause.
+differently: >-
+  Agree a rule early that product URLs do not change without a full redirect map. The rankings lived on those URLs.
+heroChart:
+  type: bars
+  title: Average search impressions a day
+  source: Google Search Console
+  note: Months without a label are approximate.
+  points:
+    - label: "Aug 2023"
+      value: 340
+      show: "340"
+    - label: Sep
+      value: 752
+    - label: Oct
+      value: 1098
+    - label: Nov
+      value: 1354
+    - label: Dec
+      value: 1687
+    - label: "Jan 2024"
+      value: 2088
+    - label: Feb
+      value: 2222
+    - label: Mar
+      value: 3791
+    - label: Apr
+      value: 4203
+    - label: May
+      value: 4203
+    - label: Jun
+      value: 5225
+    - label: Jul
+      value: 4248
+    - label: Aug
+      value: 4570
+    - label: Sep
+      value: 5437
+      show: "5,437"
+    - label: Oct
+      value: 1245
+      show: "1,245"
+      muted: true
+    - label: Nov
+      value: 1176
+      muted: true
+    - label: Dec
+      value: 1677
+      muted: true
+    - label: "Jan 2025"
+      value: 1945
+      muted: true
+    - label: Feb
+      value: 1945
+      muted: true
+    - label: Mar
+      value: 2167
+      muted: true
+    - label: Apr
+      value: 1677
+      muted: true
+heroCaption: "Daily impressions by month. Grey bars follow the October 2024 URL change."
+resultsChart:
+  type: compare
+  title: "September 2023 against September 2024"
+  source: Google Search Console
+  labels:
+    - "Sep 2023"
+    - "Sep 2024"
+  rows:
+    - label: Impressions
+      before: "23,014"
+      after: "163,118"
+    - label: Clicks
+      before: "4,521"
+      after: "6,031"
+resultsCaption: The same season in both years. Impressions grew much faster than clicks.

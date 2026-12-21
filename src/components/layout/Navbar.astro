@@ -3,7 +3,7 @@ import logo from '../../assets/logo.svg?url';
 import BookingButton from '../ui/BookingButton.astro';
 import { mainNav } from '../../data/navigation';
 
-const current = (href: string) => (Astro.url.pathname === href ? 'page' : undefined);
+const current = (href: string) => (href !== '/' && Astro.url.pathname.startsWith(href) ? 'page' : undefined);
 ---
 
 <header class="navbar_component">

@@ -7,5 +7,8 @@ export const getProjects = async () =>
 export const getCaseStudies = async () =>
   (await getCollection('caseStudies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 
+export const getSeoCaseStudies = async () =>
+  (await getCollection('seoCaseStudies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+
 export const getTestimonials = async () =>
   (await getCollection('testimonials', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);

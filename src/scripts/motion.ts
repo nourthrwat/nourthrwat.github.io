@@ -16,8 +16,26 @@ const root = document.documentElement;
 if (root.classList.contains('motion')) {
   root.classList.add('motion-ready');
 
-  // Links to a section stop below the menu, using scroll-padding-top from global.css.
-  const lenis = new Lenis({ autoRaf: true, lerp: 0.09, anchors: true });
+  const lenis = new Lenis({ autoRaf: true, lerp: 0.09, prevent: () => Boolean(document.querySelector('dialog[open]')) });
+
+  // ---- links to a section on this page
+  // They stop below the menu, using scroll-padding-top and scroll-margin-top from the styles.
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!link || link.target || link.origin !== location.origin || link.pathname !== location.pathname) return;
+    const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+    if (!target) return;
+
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    // Start from where the page really is, in case something else has just moved it.
+    lenis.reset();
+    lenis.scrollTo(target, { force: true, lock: true, duration: 1.2 });
+    // Moves keyboard focus along with the page.
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
 
   // ---- counting numbers
   const countUp = (element: HTMLElement) => {

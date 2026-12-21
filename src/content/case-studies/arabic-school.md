@@ -8,6 +8,7 @@ metric:
   value: "1,871"
   suffix: "%"
 order: 1
+study: online-arabic-school-seo
 showInResults: true
 featured: true
 ---

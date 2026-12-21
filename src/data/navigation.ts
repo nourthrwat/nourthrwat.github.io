@@ -20,7 +20,7 @@ const ready = (links: Link[]) => links.filter((link) => isReady(link.href));
 
 export const mainNav = ready([
   { label: 'Services', href: '/#services' },
-  { label: 'Case studies', href: '/#case-studies' },
+  { label: 'Case studies', href: '/seo-case-studies/' },
   { label: 'Web projects', href: '/web-projects/' },
   { label: 'About', href: '/about/' },
 ]);

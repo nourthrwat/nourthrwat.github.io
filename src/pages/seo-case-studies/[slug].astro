@@ -1,0 +1,207 @@
+---
+import '../../styles/case-studies.css';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseCard from '../../components/case-studies/CaseCard.astro';
+import ChartFrame from '../../components/case-studies/ChartFrame.astro';
+import CallToAction from '../../components/ui/CallToAction.astro';
+import StatNumber from '../../components/ui/StatNumber.astro';
+import Words from '../../components/ui/Words.astro';
+import { getSeoCaseStudies } from '../../data/content';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const studies = await getSeoCaseStudies();
+  return studies.map((study, index) => {
+    // The next three studies, starting with the same category.
+    const others = [...studies.slice(index + 1), ...studies.slice(0, index)];
+    const same = others.filter(({ data }) => data.category === study.data.category);
+    const related = [...same, ...others.filter((other) => !same.includes(other))].slice(0, 3);
+    return { params: { slug: study.id }, props: { study, related } };
+  });
+}
+
+interface Props {
+  study: CollectionEntry<'seoCaseStudies'>;
+  related: CollectionEntry<'seoCaseStudies'>[];
+}
+
+const { study, related } = Astro.props;
+const { data } = study;
+const list = `${site.url}/seo-case-studies/`;
+const url = `${list}${study.id}/`;
+
+const facts = [
+  ['Industry', data.industry],
+  ['Country', data.country],
+  ['Service', data.service],
+  ['Timeline', data.timeline],
+  ['My role', data.role],
+];
+const sections = [
+  { id: 'the-problem', title: 'The problem', text: data.problem },
+  { id: 'where-it-was-leaking', title: 'Where it was leaking', text: data.leaking },
+  { id: 'what-i-did', title: 'What I did', text: data.approach },
+  { id: 'the-work-itself', title: 'The work itself', list: data.work },
+  { id: 'what-they-kept', title: 'What they kept', text: data.kept },
+  { id: 'results', title: 'Results' },
+  { id: 'what-i-would-do-differently', title: 'What I would do differently', text: data.differently },
+];
+
+const schema = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: data.title,
+    description: data.description,
+    url,
+    mainEntityOfPage: url,
+    image: `${site.url}/og.png`,
+    author: { '@id': `${site.url}/#person` },
+    publisher: { '@id': `${site.url}/#person` },
+    about: data.service,
+    inLanguage: 'en',
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'SEO case studies', item: list },
+      { '@type': 'ListItem', position: 3, name: data.line, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout title={`${data.line} · SEO case study`} description={data.description} schema={schema}>
+  <section class="case-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/seo-case-studies/">SEO case studies</a>
+        </nav>
+        <h1 class="case-hero_title"><Words text={data.title} /></h1>
+        <div class="case-hero_stat">
+          <p class="case-hero_number"><StatNumber value={data.number} /></p>
+          <p class="case-hero_label">{data.numberLabel}</p>
+        </div>
+        <dl class="snapshot">
+          {
+            facts.map(([label, value]) => (
+              <div class="snapshot_item">
+                <dt class="snapshot_label">{label}</dt>
+                <dd class="snapshot_value">{value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <div class="case-hero_media"><ChartFrame chart={data.heroChart} caption={data.heroCaption} /></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="grid-12 case-body">
+        <nav class="toc" aria-label="On this page">
+          <p class="text-style-eyebrow toc_title">On this page</p>
+          <div class="toc_list">
+            {
+              sections.map(({ id, title }, index) => (
+                <a class:list={['toc_link', { 'is-active': index === 0 }]} href={`#${id}`}>{title}</a>
+              ))
+            }
+          </div>
+        </nav>
+        <div class="case-content">
+          {
+            sections.map(({ id, title, text, list: items }, index) => (
+              <section class="case-section" id={id} aria-labelledby={`${id}-title`}>
+                <div class="case-section_head">
+                  <p class="case-section_index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+                  <h2 class="case-section_title" id={`${id}-title`} data-words><Words text={title} /></h2>
+                </div>
+                {text && <div class="rich" data-reveal><p>{text}</p></div>}
+                {items && <div class="rich"><ul>{items.map((item, i) => <li data-reveal style={`--i:${i}`}>{item}</li>)}</ul></div>}
+                {id === 'results' && (
+                  <>
+                    <div class="metrics">
+                      {data.metrics.map(({ value, label }, i) => (
+                        <div class:list={['metric', { 'is-wide': data.metrics.length % 2 === 1 && i === data.metrics.length - 1 }]} data-reveal style={`--i:${i % 2}`}>
+                          <p class="metric_value"><StatNumber value={value} /></p>
+                          <p class="metric_label">{label}</p>
+                        </div>
+                      ))}
+                    </div>
+                    {data.resultsChart && data.resultsCaption && (
+                      <ChartFrame chart={data.resultsChart} caption={data.resultsCaption} class="results-figure" size="results" />
+                    )}
+                    {data.resultsNote && (
+                      <div class="case-note" data-reveal>
+                        <h3 class="case-note_title">Read these numbers with care</h3>
+                        <p>{data.resultsNote}</p>
+                      </div>
+                    )}
+                  </>
+                )}
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="related" aria-labelledby="related-title">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="related_head">
+          <h2 class="related_title" id="related-title" data-words><Words text="Related case studies" /></h2>
+          <a class="text-link" href="/seo-case-studies/">All SEO case studies →</a>
+        </div>
+        <div class="cs-grid">{related.map((item, index) => <CaseCard study={item} index={index} />)}</div>
+      </div>
+    </div>
+  </section>
+  <CallToAction short />
+  <dialog class="lightbox" aria-label="Enlarged chart">
+    <form method="dialog"><button class="lightbox_close">Close <span aria-hidden="true">×</span></button></form>
+    <div class="lightbox_image"></div>
+    <p class="lightbox_caption"></p>
+  </dialog>
+</BaseLayout>
+
+<script>
+  // Contents list: marks the section being read, and keeps it in view in the scrolling bar on phones.
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.toc_link')].map((link) => [link.hash.slice(1), link]),
+  );
+  const list = document.querySelector<HTMLElement>('.toc_list');
+  const observer = new IntersectionObserver(
+    (entries) =>
+      entries.forEach(({ isIntersecting, target }) => {
+        const active = links.get(target.id);
+        if (!isIntersecting || !active) return;
+        links.forEach((link) => link.classList.toggle('is-active', link === active));
+        if (list && list.scrollWidth > list.clientWidth) {
+          list.scrollTo({ left: Math.max(0, active.offsetLeft - list.offsetLeft - 20), behavior: 'smooth' });
+        }
+      }),
+    { rootMargin: '-30% 0px -60% 0px' },
+  );
+  document.querySelectorAll('.case-section').forEach((section) => observer.observe(section));
+
+  // Enlarge a chart.
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  document.querySelectorAll<HTMLButtonElement>('.frame_zoom').forEach((button) =>
+    button.addEventListener('click', () => {
+      const frame = button.closest('.frame');
+      const chart = frame?.querySelector('.chart');
+      if (!dialog || !frame || !chart) return;
+      dialog.querySelector('.lightbox_image')!.replaceChildren(chart.cloneNode(true));
+      dialog.querySelector('.lightbox_caption')!.textContent = frame.querySelector('.frame_caption')!.textContent;
+      dialog.showModal();
+    }),
+  );
+  dialog?.addEventListener('click', (event) => event.target === dialog && dialog.close());
+</script>

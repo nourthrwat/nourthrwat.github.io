@@ -1,0 +1,115 @@
+order: 10
+category: Content SEO
+title: "How a UAE interior design company grew organic clicks 392% in a year"
+line: "Organic clicks up 392% in a year"
+description: >-
+  A UAE interior design company moved from Shopify to WordPress, published 147 Arabic articles and grew organic
+  clicks 392% in one year.
+number: "+392%"
+numberLabel: "organic clicks, 2023 against 2022"
+cardLabel: clicks
+industry: Interior design company
+country: UAE
+service: Arabic SEO, content and migration
+timeline: "Jan to Dec 2023"
+role: SEO strategy, site structure, migration and content
+problem: >-
+  The company already had 147 articles and 40 service pages, but they reached few people. Its average position in
+  December 2022 was 12.9, just off page one.
+leaking: >-
+  Every article sat in one blog section on Shopify, and the service pages were buried in a generic section far from
+  the articles. Many Arabic design topics had no page. A platform move was also coming, and it would change every
+  URL.
+approach: >-
+  Give every design question a good Arabic answer, and make each answer lead to a service. The move to WordPress
+  was the moment to fix the structure.
+work:
+  - Moved the site from Shopify to WordPress and sorted articles into clear topics
+  - "Merged 40 service pages into 38, one per service, in their own section"
+  - "Published 147 new Arabic articles from May to December"
+  - Refreshed the most valuable pages, starting with bedroom design
+  - Built links from content platforms, profiles and directories
+kept: >-
+  A WordPress site organised by topic, 38 service pages, 147 new articles and a publishing log with a target keyword
+  for each one.
+metrics:
+  - value: "+316%"
+    label: "Impressions, 2023 against 2022"
+  - value: "12.9 → 6.5"
+    label: Average position, December to December
+  - value: "98.7%"
+    label: Of visible clicks came from non-brand searches
+  - value: "23%"
+    label: Of clicks landed on service pages
+resultsNote: >-
+  The site held well above its 2022 level for two more years. Clicks then fell 56% in December 2025, when the blog
+  URLs were changed after this project. Enquiries were not recorded, so I make no claim about leads.
+differently: >-
+  Record form, WhatsApp and phone enquiries from the start. Service pages brought almost a quarter of the clicks,
+  and we could not show what those visitors did next.
+heroChart:
+  type: bars
+  title: "Monthly organic clicks, 2022 average = 100"
+  source: Google Search Console
+  legend:
+    - "2022"
+    - "2023"
+  note: Values are approximate, read from an index chart.
+  points:
+    - label: Jan
+      value: 396
+      previous: 74
+    - label: Feb
+      value: 398
+      previous: 64
+    - label: Mar
+      value: 519
+      previous: 61
+    - label: Apr
+      value: 445
+      previous: 47
+    - label: May
+      value: 374
+      previous: 75
+    - label: Jun
+      value: 317
+      previous: 42
+    - label: Jul
+      value: 410
+      previous: 47
+    - label: Aug
+      value: 381
+      previous: 67
+    - label: Sep
+      value: 419
+      previous: 79
+    - label: Oct
+      value: 588
+      previous: 121
+    - label: Nov
+      value: 758
+      previous: 232
+    - label: Dec
+      value: 922
+      show: "922"
+      previous: 299
+      previousShow: "299"
+heroCaption: "Every month of 2023 beat the same month of 2022."
+resultsChart:
+  type: horizontal
+  title: Where the clicks came from
+  source: "Google Search Console, Dec 2022 to Mar 2024"
+  points:
+    - label: Non-brand searches
+      value: 98.7
+      show: "98.7%"
+    - label: Arabic searches
+      value: 98
+      show: "98%"
+    - label: Page one positions
+      value: 98
+      show: "98%"
+    - label: Top three positions
+      value: 66
+      show: "66%"
+resultsCaption: "Share of clicks from the top 1,000 visible queries."

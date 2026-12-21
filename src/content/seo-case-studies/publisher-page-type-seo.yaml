@@ -1,0 +1,78 @@
+order: 14
+category: Technical SEO
+title: "How a publisher raised its deposit rate 51% while search traffic fell"
+line: "Registration-to-deposit rate up 51%"
+description: >-
+  When an external search event cut an Arabic publisher’s impressions by 64%, page type analysis found the real
+  cause and showed which pages held their value.
+number: "+51%"
+numberLabel: "registrations that became deposits, 2024 to 2026"
+cardLabel: conversion
+industry: Affiliate publisher
+country: MENA
+service: Search diagnosis and analytics
+timeline: "May 2023 to Sep 2026"
+role: SEO, search diagnosis and analytics
+problem: >-
+  Between August 2025 and August 2026 the site lost 64% of its search impressions. The team had blamed a Google
+  spam update and was planning repairs around it.
+leaking: >-
+  The date was wrong, so the cause was wrong. September 2025 was the strongest month for impressions on record.
+  The real break came between 1 and 10 October, when daily clicks fell 38%. Rankings had not collapsed: Google had
+  stopped showing the pages for many searches.
+approach: >-
+  Read the data by day instead of by month, check every number against a second source, and judge pages by their
+  job, not their topic.
+work:
+  - "Built a daily series covering 488 days and found the ten-day break"
+  - Compared three tracking systems and withdrew two wrong figures
+  - Ranked four page types by visits, registrations and deposits
+  - "Classified 120,061 search queries"
+  - Reviewed twelve earlier conclusions and withdrew five of them
+kept: >-
+  A dated diagnosis, a ranking of page types by profit, a daily performance series and a list of which reported
+  numbers can be trusted.
+metrics:
+  - value: "5.76% → 8.70%"
+    label: Registrations that became deposits
+  - value: "78.5%"
+    label: Of review page visits kept through the drop
+  - value: "79%"
+    label: "Of registrations came from comparison pages, on 31% of visits"
+  - value: "12.89%"
+    label: "Best month on record, March 2026, during the decline"
+resultsNote: >-
+  Volume fell hard: monthly registrations dropped 76.7% and monthly deposits 68.0% between 2024 and early 2026.
+  Part of the better rate may come from losing low-converting article traffic, so I do not claim my work caused
+  all of it.
+differently: >-
+  Set up daily tracking and a second data source before a drop happens. Thirty days separated the reported start
+  of the decline from the real one, and that changed the whole diagnosis.
+heroChart:
+  type: bars
+  title: Registrations that became a first deposit
+  source: Monthly affiliate reports
+  points:
+    - label: "2024"
+      value: 5.76
+      show: "5.76%"
+      muted: true
+    - label: "Jan to Jul 2026"
+      value: 8.7
+      show: "8.70%"
+heroCaption: "577 of 10,015 registrations in 2024 against 121 of 1,391 in January to July 2026."
+resultsChart:
+  type: horizontal
+  title: Visits kept through the drop, by page type
+  source: Commercial tracking data
+  points:
+    - label: Review pages
+      value: 78.5
+      show: "78.5%"
+    - label: Comparison pages
+      value: 72.9
+      show: "72.9%"
+    - label: Articles
+      value: 53.5
+      show: "53.5%"
+resultsCaption: "June to August 2025 against April to June 2026."

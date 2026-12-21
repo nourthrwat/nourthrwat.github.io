@@ -7,6 +7,7 @@ metric:
   value: "120"
   suffix: "K"
 order: 2
+study: restricted-industry-clinic-seo
 showInResults: true
 featured: true
 ---

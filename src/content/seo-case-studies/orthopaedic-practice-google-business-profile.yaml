@@ -1,0 +1,82 @@
+order: 11
+category: Local SEO
+title: "How a hidden Google profile brought an orthopaedic practice 1,240 calls"
+line: "1,240 patient calls in six months"
+description: >-
+  An orthopaedic practice in Melbourne had an unverified Google profile. Once verified and completed, it brought
+  1,240 calls in six months.
+number: "1,240"
+numberLabel: calls from the Google profile in six months
+cardLabel: calls
+industry: Orthopaedic practice
+country: Melbourne, Australia
+service: Local SEO and Google Business Profile
+timeline: "Aug 2024 to Jan 2025"
+role: Google Business Profile and website SEO
+problem: >-
+  Most patients arrive through a referral, then search for the practice by name before they call. On Google they
+  found no call button, no directions and no opening hours.
+leaking: >-
+  The profile existed but had never been verified. It was hidden from Google Maps and nobody at the practice could
+  edit it. The demand was already there, and the shortest route to a booking was closed.
+approach: >-
+  Open the profile first, complete it second, then keep it active. Nothing else on a profile counts while Google
+  hides it.
+work:
+  - Verified ownership and set the right categories
+  - Added services, a full description and photos of the practice
+  - Published monthly posts about specific procedures
+  - Asked patients for reviews and replied to them
+kept: >-
+  A verified profile the practice controls, a full services list, photos, a monthly posting routine and a review
+  process.
+metrics:
+  - value: "3,174"
+    label: Direct actions from the profile
+  - value: "1,460"
+    label: Website visits
+  - value: "474"
+    label: Direction requests
+  - value: "9,159"
+    label: Profile views
+resultsNote: >-
+  About 85% of these searches were for the practice by name, so the profile mostly helped people who were already
+  looking. No figures survive from before it was verified, and booked appointments were not tracked.
+differently: >-
+  Save a baseline on day one, even a simple count of weekly calls. Without it, I can show what the profile brought
+  but not how much it changed.
+heroChart:
+  type: bars
+  title: Direct actions from the Google profile
+  source: "Google Business Profile, Aug 2024 to Jan 2025"
+  points:
+    - label: Calls
+      value: 1240
+      show: "1,240"
+    - label: Website visits
+      value: 1460
+      show: "1,460"
+      muted: true
+    - label: Direction requests
+      value: 474
+      show: "474"
+      muted: true
+heroCaption: "3,174 direct actions in six months: calls, website visits and direction requests."
+resultsChart:
+  type: horizontal
+  title: Profile views by platform
+  source: Google Business Profile
+  points:
+    - label: Search, desktop
+      value: 4377
+      show: "4,377"
+    - label: Search, mobile
+      value: 3904
+      show: "3,904"
+    - label: Maps, mobile
+      value: 715
+      show: "715"
+    - label: Maps, desktop
+      value: 163
+      show: "163"
+resultsCaption: "9,159 profile views, August 2024 to January 2025."

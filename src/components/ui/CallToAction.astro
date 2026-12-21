@@ -1,17 +1,26 @@
 ---
 import Words from './Words.astro';
 import BookingButton from './BookingButton.astro';
+
+interface Props {
+  /** One-line version for inner pages. */
+  short?: boolean;
+}
+
+const { short = false } = Astro.props;
 ---
 
-<section class="section_cta" id="free-call">
+<section class:list={['section_cta', { 'is-short': short }]} id="free-call">
   <div class="padding-global padding-section-large">
     <div class="container-large">
       <div class="grid-12 cta_component">
-        <h2 class="cta_heading" data-words><Words text="Find out where you're *invisible*." /></h2>
-        <p class="text-size-large cta_body" data-reveal>
+        <h2 class="cta_heading" data-words>
+          <Words text={short ? 'Get a free *30-minute* call' : "Find out where you're *invisible*."} />
+        </h2>
+        {!short && <p class="text-size-large cta_body" data-reveal>
           Pick a time that suits you. In 30 minutes we look at your site together, and I show you the 3 fixes that would
           bring the most leads. It's free, and you keep the plan either way.
-        </p>
+        </p>}
         <div class="cta_actions" data-reveal style="--i:1">
           <div class="cta_group">
             <BookingButton class="is-inverse" />

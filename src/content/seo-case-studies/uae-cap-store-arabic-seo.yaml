@@ -1,0 +1,90 @@
+order: 17
+category: E-commerce SEO
+title: How a UAE cap store started winning Arabic searches it had never earned
+line: "Arabic pages went from 0 to 63 clicks a quarter"
+description: >-
+  A UAE cap store earned nothing from generic Arabic searches. Three Arabic pages now bring 13.9% of its non-brand
+  clicks in the UAE.
+number: "0 → 63"
+numberLabel: quarterly UAE clicks to three new Arabic pages
+cardLabel: clicks a quarter
+industry: Cap and accessories store
+country: UAE
+service: Arabic e-commerce SEO
+timeline: "Jul 2025 to Nov 2026"
+role: Arabic SEO, content, product copy and site monitoring
+problem: >-
+  The store sells in Arabic and English. A year earlier, the general Arabic words people type for caps brought it
+  no clicks at all in the UAE.
+leaking: >-
+  Nothing on the site was built for those Arabic searches. The site also had technical faults: slow pages, server
+  errors, sitemap problems and many pages Google knew about but did not index.
+approach: >-
+  Go after the general Arabic searches nobody on the site was answering, with articles and category pages, and link
+  them to the products.
+work:
+  - Published monthly Arabic articles built on researched keywords
+  - Built Arabic content and category pages for general cap searches
+  - Rewrote product descriptions and image alt text
+  - Added internal links between articles and products every week
+  - Ran a weekly crawl and logged every technical fault
+kept: >-
+  An Arabic content programme, category pages, rewritten product copy, a weekly crawl and a full indexing diagnosis.
+metrics:
+  - value: "13.9%"
+    label: Of UAE non-brand clicks now come from three Arabic pages
+  - value: "0 → 39"
+    label: Clicks from four general Arabic cap searches
+  - value: "10.4 → 7.6"
+    label: Average position in the UAE
+  - value: "470 → 529"
+    label: All UAE clicks in the quarter
+resultsNote: >-
+  The numbers are small and I report them as counts. UAE impressions fell 3.5%, product pages barely moved, and
+  fewer than three in ten known pages are indexed. There is no sales tracking.
+differently: >-
+  Fix indexing before scaling content. The Arabic pages earned their clicks while most of the site was still outside
+  Google’s index.
+heroChart:
+  type: bars
+  title: UAE clicks per quarter
+  source: "Google Search Console, 3 months to 11 Nov 2026"
+  legend:
+    - A year earlier
+    - "Last 3 months"
+  points:
+    - label: Three Arabic pages
+      value: 63
+      show: "63"
+      previous: 0
+      previousShow: "0"
+    - label: Four Arabic terms
+      value: 39
+      show: "39"
+      previous: 0
+      previousShow: "0"
+    - label: Older English terms
+      value: 31
+      show: "31"
+      previous: 36
+      previousShow: "36"
+heroCaption: Clicks in the UAE, last three months against the same three months a year earlier.
+resultsChart:
+  type: compare
+  title: UAE search, year on year
+  source: Google Search Console
+  labels:
+    - A year earlier
+    - "Last 3 months"
+  rows:
+    - label: All clicks
+      before: "470"
+      after: "529"
+    - label: Non-brand clicks
+      before: "400"
+      after: "454"
+    - label: Average position
+      before: "10.4"
+      after: "7.6"
+      hint: lower is better
+resultsCaption: "Three months to 11 November 2026 against the same three months a year earlier."

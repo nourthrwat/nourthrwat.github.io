@@ -35,6 +35,8 @@ const caseStudies = defineCollection({
       suffix: z.string().default(''),
     }),
     order: z.number(),
+    /** File name of the full study in seo-case-studies, if there is one. */
+    study: z.string().optional(),
     /** Show in "Selected results" near the top of the homepage. */
     showInResults: z.boolean().default(false),
     /** Show in "Results from real projects" on the homepage. */
@@ -57,4 +59,77 @@ const testimonials = defineCollection({
   }),
 });
 
-export const collections = { projects, caseStudies, testimonials };
+const bars = z.object({
+  type: z.literal('bars'),
+  title: z.string(),
+  source: z.string(),
+  note: z.string().optional(),
+  /** Names for the grey and green bars. */
+  legend: z.tuple([z.string(), z.string()]).optional(),
+  points: z.array(
+    z.object({
+      label: z.string(),
+      value: z.number(),
+      /** Number printed on the bar. */
+      show: z.string().optional(),
+      /** Grey bar beside this one, for a comparison. */
+      previous: z.number().optional(),
+      previousShow: z.string().optional(),
+      /** Draws the bar in grey. */
+      muted: z.boolean().default(false),
+    }),
+  ),
+});
+const horizontal = z.object({
+  type: z.literal('horizontal'),
+  title: z.string(),
+  source: z.string(),
+  note: z.string().optional(),
+  points: z.array(z.object({ label: z.string(), value: z.number(), show: z.string() })),
+});
+const compare = z.object({
+  type: z.literal('compare'),
+  title: z.string(),
+  source: z.string(),
+  note: z.string().optional(),
+  labels: z.tuple([z.string(), z.string()]),
+  rows: z.array(z.object({ label: z.string(), before: z.string(), after: z.string(), hint: z.string().optional() })),
+});
+const chart = z.discriminatedUnion('type', [bars, horizontal, compare]);
+
+const seoCaseStudies = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/seo-case-studies' }),
+  schema: z.object({
+    order: z.number(),
+    category: z.enum(['Content SEO', 'Technical SEO', 'E-commerce SEO', 'Local SEO']),
+    /** Page heading. */
+    title: z.string(),
+    /** Short result line for cards and the browser tab. */
+    line: z.string(),
+    description: z.string(),
+    number: z.string(),
+    numberLabel: z.string(),
+    /** Two or three words under the number on cards. */
+    cardLabel: z.string(),
+    industry: z.string(),
+    country: z.string(),
+    service: z.string(),
+    timeline: z.string(),
+    role: z.string(),
+    problem: z.string(),
+    leaking: z.string(),
+    approach: z.string(),
+    work: z.array(z.string()),
+    kept: z.string(),
+    metrics: z.array(z.object({ value: z.string(), label: z.string() })),
+    resultsNote: z.string().optional(),
+    differently: z.string(),
+    heroChart: chart,
+    heroCaption: z.string(),
+    resultsChart: chart.optional(),
+    resultsCaption: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { projects, caseStudies, seoCaseStudies, testimonials };

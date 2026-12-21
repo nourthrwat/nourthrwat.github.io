@@ -1,0 +1,111 @@
+---
+import '../../styles/case-studies.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseCard from '../../components/case-studies/CaseCard.astro';
+import CallToAction from '../../components/ui/CallToAction.astro';
+import Words from '../../components/ui/Words.astro';
+import { getSeoCaseStudies } from '../../data/content';
+import { isReady } from '../../data/navigation';
+import { site } from '../../data/site';
+
+const studies = await getSeoCaseStudies();
+const categories = ['Content SEO', 'Technical SEO', 'E-commerce SEO', 'Local SEO'];
+const tabs = [
+  { name: 'All', count: studies.length },
+  ...categories.map((name) => ({ name, count: studies.filter(({ data }) => data.category === name).length })),
+];
+const url = `${site.url}/seo-case-studies/`;
+
+const schema = [
+  {
+    '@type': 'CollectionPage',
+    '@id': url,
+    url,
+    name: 'SEO case studies',
+    isPartOf: { '@id': `${site.url}/#website` },
+    about: { '@id': `${site.url}/#person` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: studies.map(({ id, data }, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: data.title,
+        url: `${url}${id}/`,
+      })),
+    },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'SEO case studies', item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="SEO case studies with real numbers · Nour"
+  description={`${studies.length} SEO case studies from Saudi Arabia, Kuwait, the UAE and beyond: the problem, the work, the results and what I would do differently.`}
+  schema={schema}
+>
+  <section class="list-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">SEO case studies</span>
+        </nav>
+        <h1 class="list-hero_title"><Words text="SEO case studies" /></h1>
+        <p class="list-hero_intro">
+          {studies.length} projects, most of them Arabic websites in the Gulf. Each one shows the problem, the work and the
+          numbers, including the ones that moved the wrong way.
+        </p>
+        <div class="filter" role="group" aria-label="Filter case studies">
+          {
+            tabs.map(({ name, count }, index) => (
+              <button class:list={['filter_tab', { 'is-active': index === 0 }]} type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-filter={name}>
+                {name}<span class="filter_count">{count}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="list-grid-section" aria-label="SEO case studies">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="cs-grid">
+          {studies.map((study, index) => <CaseCard study={study} index={index} headingLevel="h2" />)}
+        </div>
+        {
+          isReady('/paid-ads-case-studies/') && (
+            <div class="list-more"><a class="text-link" href="/paid-ads-case-studies/">All Paid Ads case studies →</a></div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+  <CallToAction short />
+</BaseLayout>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.cs-card')];
+
+  tabs.forEach((tab) =>
+    tab.addEventListener('click', () => {
+      const { filter } = tab.dataset;
+      tabs.forEach((other) => {
+        other.classList.toggle('is-active', other === tab);
+        other.setAttribute('aria-pressed', String(other === tab));
+      });
+      let shown = 0;
+      cards.forEach((card) => {
+        card.hidden = filter !== 'All' && card.dataset.category !== filter;
+        if (!card.hidden) card.style.setProperty('--i', String(shown++ % 3));
+      });
+    }),
+  );
+</script>

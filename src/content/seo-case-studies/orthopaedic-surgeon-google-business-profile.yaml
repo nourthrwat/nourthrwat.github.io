@@ -1,0 +1,78 @@
+order: 12
+category: Local SEO
+title: "How an orthopaedic surgeon went from a hidden profile to 3,016 views"
+line: "3,016 profile views from a hidden profile"
+description: >-
+  An orthopaedic surgeon in Melbourne had no visible Google profile. Verified and completed, it earned 3,016 views
+  and 204 direction requests in five months.
+number: "3,016"
+numberLabel: profile views in five months
+cardLabel: views
+industry: Orthopaedic surgeon
+country: Melbourne, Australia
+service: Local SEO and Google Business Profile
+timeline: "Sep 2024 to Jan 2025"
+role: Google Business Profile and local SEO
+problem: >-
+  The surgeon consults from rooms inside a large hospital. Referred patients searched the name and found no profile
+  to call from or navigate with.
+leaking: >-
+  The profile for the main rooms was unverified and hidden from Google Maps. Inside a big hospital, finding the
+  right building and floor is part of the visit, and Google gave no help with it.
+approach: >-
+  Give the surgeon a profile separate from the hospital listing. The hospital gets patients to the building, and
+  the surgeon profile gets them to the rooms.
+work:
+  - Verified ownership and set the right categories
+  - Added services, a description and photos
+  - Published monthly posts about procedures
+  - Asked for reviews and replied to them
+kept: >-
+  A verified profile for the main rooms, a complete services list, photos and a monthly posting and review routine.
+metrics:
+  - value: "204"
+    label: "Direction requests, about 41 a month"
+  - value: "74"
+    label: "Calls, about 15 a month"
+  - value: "67%"
+    label: Of views came from a phone
+  - value: "94%"
+    label: Of views came from Google Search
+resultsNote: >-
+  No figures survive from before the profile was verified. This covers one of three locations, and booked appointments
+  were not tracked.
+differently: >-
+  Measure every location from the start. A surgeon with three locations needs three baselines, and we only had one.
+heroChart:
+  type: bars
+  title: Profile views by platform
+  source: "Google Business Profile, Sep 2024 to Jan 2025"
+  points:
+    - label: Search, mobile
+      value: 1889
+      show: "1,889"
+    - label: Search, desktop
+      value: 959
+      show: "959"
+      muted: true
+    - label: Maps, mobile
+      value: 126
+      show: "126"
+      muted: true
+    - label: Maps, desktop
+      value: 42
+      show: "42"
+      muted: true
+heroCaption: "3,016 profile views in five months, two thirds of them on a phone."
+resultsChart:
+  type: horizontal
+  title: Actions from the profile
+  source: Google Business Profile
+  points:
+    - label: Direction requests
+      value: 204
+      show: "204"
+    - label: Calls
+      value: 74
+      show: "74"
+resultsCaption: Patients used the profile mainly to find the rooms.

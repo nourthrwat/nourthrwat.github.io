@@ -13,13 +13,13 @@ const results = (await getCaseStudies()).filter(({ data }) => data.showInResults
       </div>
       <div class="results_grid">
         {
-          results.map(({ data: { metric, summary, channel } }, index) => (
+          results.map(({ data: { metric, summary, channel, study } }, index) => (
             <article class="results_card" data-reveal style={`--i:${index % 2}`}>
               <p class="results_value">
                 {metric.from && <><span class="results_from">{metric.from}</span><span class="results_arrow">→</span></>}{metric.prefix && <span class="results_affix">{metric.prefix}</span>}<span data-count data-from={metric.from}>{metric.value}</span>{metric.suffix && <span class="results_affix">{metric.suffix}</span>}
               </p>
               <span class="results_rule" aria-hidden="true" />
-              <p class="results_desc">{summary}</p>
+              <p class="results_desc">{study ? <a class="results_link" href={`/seo-case-studies/${study}/`}>{summary}</a> : summary}</p>
               <p class="results_meta"><span>{String(index + 1).padStart(2, '0')}</span><span>{channel}</span></p>
             </article>
           ))

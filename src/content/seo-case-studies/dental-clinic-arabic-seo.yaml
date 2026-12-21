@@ -1,0 +1,106 @@
+order: 4
+category: Content SEO
+title: "How a dental clinic grew from 8 to 526 organic clicks a day"
+line: "Organic clicks up 160% in six months"
+description: >-
+  A dental clinic serving Gulf patients grew organic clicks 160% in six months with 223 Arabic articles, 15 treatment
+  pages and on-page work on what already ranked.
+number: "+160%"
+numberLabel: organic clicks, last six months against the six before
+cardLabel: clicks
+industry: Dental clinic
+country: Gulf patients
+service: Arabic SEO and content
+timeline: "Apr 2023 to Aug 2024"
+role: Strategy, keyword research, content and on-page SEO
+problem: >-
+  The clinic treats patients who travel from the Gulf for crowns, veneers and implants. They compare prices and
+  read reviews online before they choose. The site got about eight organic clicks a day.
+leaking: >-
+  28 URLs were blocked from Google by a noindex tag, mobile pages were slow, and seven services had no page at all.
+  The site already ranked at positions 11 to 29 for many searches, close to page one but not on it.
+approach: >-
+  Improve what already ranks before adding more. Pages at positions 11 to 29 came first, then new Arabic articles
+  for each treatment, all linked to the service pages.
+work:
+  - "Audited the site against a 116-item checklist"
+  - "Researched keywords for more than 40 treatment clusters"
+  - "Published 223 Arabic articles, each from a brief"
+  - "Finished on-page work on 202 articles"
+  - "Published 15 service pages, from veneers to implants"
+kept: >-
+  223 Arabic articles, 15 service pages, keyword research for 40+ treatments, an internal linking map and a completed
+  technical checklist.
+metrics:
+  - value: "29,227 → 75,949"
+    label: Organic clicks, six months against six months
+  - value: "270 → 16,067"
+    label: "Monthly clicks, May 2023 to July 2024"
+  - value: "+121.8%"
+    label: Clicks from Gulf countries
+  - value: "10.5 → 8.2"
+    label: Average position
+  - value: "92%"
+    label: Of page clicks landed on articles from this project
+resultsNote: >-
+  Clicks from outside the Gulf grew even faster, so the Gulf share fell from 29.8% to 25.4%. The slow mobile pages
+  and a broken button were passed to the developer, and I have no record that they were fixed.
+differently: >-
+  Track enquiries from day one. Without them, 75,949 clicks cannot be turned into a number of patients.
+heroChart:
+  type: bars
+  title: Monthly organic clicks
+  source: Google Search Console
+  note: Months without a label are approximate.
+  points:
+    - label: "May 2023"
+      value: 270
+      show: "270"
+    - label: Jun
+      value: 337
+    - label: Jul
+      value: 504
+    - label: Aug
+      value: 1003
+    - label: Sep
+      value: 2070
+    - label: Oct
+      value: 3470
+    - label: Nov
+      value: 4070
+    - label: Dec
+      value: 5403
+    - label: "Jan 2024"
+      value: 7436
+    - label: Feb
+      value: 7869
+    - label: Mar
+      value: 8834
+    - label: Apr
+      value: 10367
+    - label: May
+      value: 13701
+    - label: Jun
+      value: 13135
+    - label: Jul
+      value: 16067
+      show: "16,067"
+heroCaption: "Monthly organic clicks, May 2023 to July 2024."
+resultsChart:
+  type: compare
+  title: Six months against six months
+  source: Google Search Console
+  labels:
+    - Before
+    - After
+  rows:
+    - label: Organic clicks
+      before: "29,227"
+      after: "75,949"
+    - label: Impressions
+      before: "1,367,876"
+      after: "3,401,112"
+    - label: Clicks from the Gulf
+      before: "8,709"
+      after: "19,320"
+resultsCaption: "25 August 2023 to 24 February 2024 against 25 February to 24 August 2024."

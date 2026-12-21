@@ -1,0 +1,116 @@
+order: 6
+category: Content SEO
+title: "How a UAE business services firm went from 7 to 1,870 monthly clicks without link building"
+line: "Organic clicks up 626% from Q1 to Q3 2025"
+description: >-
+  A relaunched UAE company formation and PRO services site grew from 7 to 1,870 organic clicks a month with 161
+  Arabic articles and no link building.
+number: "+626%"
+numberLabel: "quarterly organic clicks, Q1 to Q3 2025"
+cardLabel: clicks a quarter
+industry: Company formation, residency and PRO services
+country: UAE
+service: Arabic and English SEO
+timeline: "Dec 2024 to Nov 2025"
+role: SEO strategy, service pages, content and technical setup
+problem: >-
+  The firm relaunched its website with almost no search presence. In December 2024 it got 7 organic clicks, at an
+  average position of 42.1. It wanted enquiries, mainly on WhatsApp.
+leaking: >-
+  The 15 service pages had generic copy and no target keywords. The site was in Arabic only and had no blog. Competitors
+  were ranking for the questions people ask before they buy: fees, renewal steps and fines.
+approach: >-
+  Answer those questions better than anyone, in Arabic first and then in English. There was no link budget, so every
+  result had to come from the pages themselves.
+work:
+  - "Rewrote the 15 main service pages around assigned keywords"
+  - "Wrote 161 Arabic articles, 10 to 21 a month, each with FAQs"
+  - Added an English version of the site
+  - "Set up structured data, sitemap, Search Console, GA4 and WhatsApp buttons"
+  - "Rewrote 11 older residency articles"
+kept: >-
+  15 rebuilt service pages, 161 Arabic articles, an English version of the site, tracking and two crawl audits with
+  issue lists.
+metrics:
+  - value: "7 → 1,870"
+    label: "Monthly organic clicks, December 2024 to November 2025"
+  - value: "733 → 5,320"
+    label: "Quarterly clicks, Q1 to Q3 2025"
+  - value: "42.1 → 10.6"
+    label: Average position
+  - value: "30 → 128"
+    label: Forms and WhatsApp clicks per quarter, all channels
+resultsNote: >-
+  The figures come from monthly client reports and are rounded. 94.5% of clicks to the top Arabic pages went to
+  residency topics and only 5.5% to company formation. Click-through rate fell as impressions grew.
+differently: >-
+  Link the articles to the company formation pages much earlier. Residency questions brought the traffic, and too
+  little of it reached the services with the highest value.
+heroChart:
+  type: bars
+  title: Monthly organic clicks
+  source: Monthly client reports
+  note: Months without a label are approximate.
+  points:
+    - label: "Dec 2024"
+      value: 7
+      show: "7"
+    - label: "Jan 2025"
+      value: 166
+    - label: Feb
+      value: 261
+    - label: Mar
+      value: 306
+    - label: Apr
+      value: 395
+    - label: May
+      value: 686
+    - label: Jun
+      value: 1021
+    - label: Jul
+      value: 1618
+    - label: Aug
+      value: 1802
+    - label: Sep
+      value: 1900
+      show: "1,900"
+    - label: Oct
+      value: 1720
+    - label: Nov
+      value: 1870
+      show: "1,870"
+heroCaption: "Monthly organic clicks, December 2024 to November 2025."
+resultsChart:
+  type: bars
+  title: Monthly impressions
+  source: Monthly client reports
+  note: Months without a label are approximate.
+  points:
+    - label: "Dec 2024"
+      value: 46
+      show: "46"
+    - label: "Jan 2025"
+      value: 705
+    - label: Feb
+      value: 3750
+    - label: Mar
+      value: 10260
+    - label: Apr
+      value: 17220
+    - label: May
+      value: 28970
+    - label: Jun
+      value: 55450
+    - label: Jul
+      value: 99850
+    - label: Aug
+      value: 162000
+    - label: Sep
+      value: 218000
+      show: "218,000"
+    - label: Oct
+      value: 147150
+    - label: Nov
+      value: 173000
+      show: "173,000"
+resultsCaption: "Monthly impressions, December 2024 to November 2025."

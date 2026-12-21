@@ -1,0 +1,79 @@
+order: 16
+category: Technical SEO
+title: "How a Quran school grew back after a domain move cost it 86% of its traffic"
+line: "Estimated traffic up 203% after a bad domain move"
+description: >-
+  A domain move cost an online Quran school 86% of its search traffic in one month. A migration audit and fixes
+  grew the new domain 203% in six months.
+number: "+203%"
+numberLabel: "estimated monthly organic traffic, February to August 2023"
+cardLabel: estimated visits
+industry: Online Quran and Arabic school
+country: United States
+service: Migration recovery and technical SEO
+timeline: "Feb to Aug 2023"
+role: Migration audit, technical SEO and link review
+problem: >-
+  The school moved to a new domain in January 2023. In that month its search traffic across both domains fell from
+  an estimated 47,743 visits to 6,782. I joined the month after.
+leaking: >-
+  A domain move resets much of what Google knows about a site. The change of address had not been submitted, and
+  the new domain had technical issues to fix, so the trust built by the old one was not carrying over.
+approach: >-
+  Find what the move broke before publishing anything new. The content and links already existed, and Google needed
+  to see that they had moved.
+work:
+  - Audited crawl errors, broken links, duplicates and redirects in the first week
+  - Submitted the change of address in Search Console
+  - Added a new sitemap for the new domain
+  - Fixed the audit issues, then worked through metadata and backlinks
+  - Tracked rankings on the new domain from February
+kept: >-
+  A clean new domain with the move declared to Google, a new sitemap, the audit issues fixed, rank tracking and
+  a content and link plan.
+metrics:
+  - value: "6,872 → 20,810"
+    label: "Estimated monthly visits, February to August 2023"
+  - value: "−86%"
+    label: Traffic lost in the month of the move
+  - value: "5 of 6"
+    label: Months of growth on the new domain
+resultsNote: >-
+  These are Semrush estimates, because no Search Console data survives from the period. By August the new domain
+  had recovered to about 40% of the old domain at its best, and it passed that level after my project ended.
+differently: >-
+  Get involved before the move, not after. A redirect map and a change of address on launch day give Google what
+  it needs to follow a site to its new address.
+heroChart:
+  type: bars
+  title: Estimated monthly organic visits
+  source: Semrush
+  points:
+    - label: "Nov 2022"
+      value: 51696
+      show: "51,696"
+      muted: true
+    - label: Dec
+      value: 47743
+      muted: true
+    - label: "Jan 2023"
+      value: 6782
+      show: "6,782"
+      muted: true
+    - label: Feb
+      value: 6872
+    - label: Mar
+      value: 10640
+    - label: Apr
+      value: 12808
+    - label: May
+      value: 11981
+    - label: Jun
+      value: 15817
+    - label: Jul
+      value: 16458
+    - label: Aug
+      value: 20810
+      show: "20,810"
+heroCaption: >-
+  Grey bars are the old domain and the month of the move. Green bars are the new domain during the project.

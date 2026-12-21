@@ -1,0 +1,114 @@
+order: 5
+category: Content SEO
+title: "How a Saudi audit firm went from 49 to 6,120 monthly search clicks"
+line: "From 49 to 6,120 monthly clicks in 16 months"
+description: >-
+  A Saudi audit firm with a brand-new website grew from 49 to 6,120 organic clicks a month in 16 months with Arabic
+  content, structure and technical SEO.
+number: "49 → 6,120"
+numberLabel: "monthly organic clicks in 16 months"
+cardLabel: clicks a month
+industry: Accounting and audit firm
+country: Saudi Arabia
+service: Arabic SEO, content and AI search
+timeline: "Sep 2024 to Jan 2026"
+role: Website build, SEO, content, Google Ads and reporting
+problem: >-
+  The firm had licences and specialisms most local competitors lack, but its website was new. In its first full
+  month it got 49 clicks from Google, at an average position of 27, on page three.
+leaking: >-
+  Forty pages had missing or inconsistent titles and descriptions. Competitors already held the results for local
+  content certification and actuarial valuation. The firm was also changing its brand name, which put early rankings
+  at risk.
+approach: >-
+  A new site has no authority to spend, so the first year went into structure and coverage, not the biggest keywords.
+  Google Ads came later, once there were pages worth sending people to.
+work:
+  - "Mapped all 40 pages with their titles and descriptions"
+  - "Published 70 Arabic articles on VAT, tax, actuarial valuation and local content"
+  - Moved the brand name across every page and meta tag in one pass
+  - >-
+    Published an Arabic llms.txt file and ran an AI readiness review with 18 issues for the developers
+  - Reported every month in formal Arabic, with each contact tied to its source
+kept: >-
+  70 Arabic articles, a full page map, tracked rankings for 149 keywords, an llms.txt file, a list of developer
+  fixes and a monthly report.
+metrics:
+  - value: "27.0 → 6.7"
+    label: Average search position, page three to page one
+  - value: "1,460 → 345,000"
+    label: Impressions a month
+  - value: "37"
+    label: "Keywords at position one in July 2026"
+  - value: "83%"
+    label: "Of 149 tracked keywords on page one"
+  - value: "243 → 3,198"
+    label: "Contact actions a month, August 2025 to January 2026"
+resultsNote: >-
+  Contact actions are chats, calls and emails from every channel, including Google Ads. Sales were not tracked,
+  so I make no revenue claim.
+differently: >-
+  Set up contact tracking with the website launch. It started in August 2025, almost a year in, so the first months
+  of enquiries were never counted.
+heroChart:
+  type: bars
+  title: Monthly organic clicks
+  source: Google Search Console
+  note: Months without a label are approximate.
+  points:
+    - label: "Sep 2024"
+      value: 49
+      show: "49"
+    - label: Oct
+      value: 91
+    - label: Nov
+      value: 113
+    - label: Dec
+      value: 139
+    - label: "Jan 2025"
+      value: 256
+    - label: Feb
+      value: 357
+    - label: Mar
+      value: 373
+    - label: Apr
+      value: 708
+    - label: May
+      value: 874
+    - label: Jun
+      value: 874
+    - label: Jul
+      value: 2991
+    - label: Aug
+      value: 3684
+    - label: Sep
+      value: 4062
+    - label: Oct
+      value: 5471
+    - label: Nov
+      value: 4982
+    - label: Dec
+      value: 5226
+    - label: "Jan 2026"
+      value: 6120
+      show: "6,120"
+heroCaption: "Monthly organic clicks, September 2024 to January 2026."
+resultsChart:
+  type: compare
+  title: Tracked keywords in Google Saudi Arabia
+  source: "Rank tracking, March 2025 and July 2026"
+  labels:
+    - "Mar 2025"
+    - "Jul 2026"
+  note: "Tracked keywords grew from 86 to 149 over the same period."
+  rows:
+    - label: On page one
+      before: "71"
+      after: "124"
+    - label: In the top three
+      before: "40"
+      after: "78"
+    - label: At position one
+      before: "24"
+      after: "37"
+resultsCaption: "Keyword positions, March 2025 against July 2026."

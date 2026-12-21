@@ -1,0 +1,76 @@
+order: 13
+category: Content SEO
+title: "How an affiliate publisher grew review page deposits by 27.9% in a year"
+line: "Review page deposits up 27.9% in a year"
+description: >-
+  An Arabic affiliate publisher in a regulated financial niche rebuilt eight review pages and grew monthly deposits
+  from review pages 27.9% in a year.
+number: "+27.9%"
+numberLabel: "monthly first deposits from review pages, 2023 to 2024"
+cardLabel: deposits
+industry: Affiliate publisher
+country: MENA
+service: Arabic SEO in a regulated financial niche
+timeline: "May 2023 to Dec 2024"
+role: SEO strategy, page rebuilds, content and analysis
+problem: >-
+  The publisher compares and reviews licensed providers in Arabic and earns when a reader registers and makes a
+  first deposit. It needed more registrations, not only more visitors.
+leaking: >-
+  Review pages turned 9.5% of their registrations into deposits, the best rate on the site, yet brought fewer than
+  five deposits a month. Articles brought a third of the visits but converted very few of them.
+approach: >-
+  Rebuild the page closest to the decision. A reader on one provider review is nearly ready to choose, so those
+  pages had the most to gain.
+work:
+  - "Rebuilt eight provider review pages in March and April 2024"
+  - "Added a conversion link and tracking to 21 provider pages"
+  - Rewrote titles and descriptions on eight core pages
+  - "Ran a publishing programme through 2024"
+  - Ranked every page type by visits, registrations and deposits
+kept: >-
+  Eight rebuilt review pages, tracked links on 21 provider pages and a report that shows what each page type earns.
+metrics:
+  - value: "9.5% → 10.3%"
+    label: Review page registrations that became deposits
+  - value: "10.4% → 13.5%"
+    label: Review pages, share of all deposits
+  - value: "+12.3%"
+    label: Monthly registrations across the site
+  - value: "+29.1%"
+    label: Monthly visitors
+resultsNote: >-
+  The gain followed the rebuild, but the data cannot prove the rebuild alone caused it. Deposits across the whole
+  site stayed flat, down 2.0%, because most new visitors came through articles. The review page numbers are small:
+  37 deposits in eight months of 2023 and 71 in the twelve months of 2024.
+differently: >-
+  Report by page type from the first month. Visitors rose 29% while total deposits held flat, and a page type report
+  would have shown that during the year, not after it.
+heroChart:
+  type: bars
+  title: Monthly deposits from review pages
+  source: Commercial tracking data
+  points:
+    - label: "2023"
+      value: 4.63
+      show: "4.63"
+      muted: true
+    - label: "2024"
+      value: 5.92
+      show: "5.92"
+heroCaption: Average first deposits a month from review pages.
+resultsChart:
+  type: horizontal
+  title: Growth in monthly registrations by page type
+  source: "Commercial tracking data, 2023 to 2024"
+  points:
+    - label: Articles
+      value: 41.3
+      show: "+41.3%"
+    - label: Review pages
+      value: 17.9
+      show: "+17.9%"
+    - label: Comparison pages
+      value: 10.1
+      show: "+10.1%"
+resultsCaption: Registrations grew on every page type, but only review pages grew their deposits.

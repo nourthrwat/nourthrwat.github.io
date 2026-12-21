@@ -1,0 +1,91 @@
+order: 15
+category: Content SEO
+title: >-
+  How a brand-new Quran school site reached an estimated 45,022 monthly visits in five months
+line: "Estimated organic traffic up 738% in three months"
+description: >-
+  A new online Quran school launched on a domain with no history. 70 articles in five months took it to an estimated
+  45,022 organic visits a month.
+number: "+738%"
+numberLabel: "estimated monthly organic traffic, September to December 2025"
+cardLabel: estimated visits
+industry: Online Quran school
+country: UK, US, Canada and Australia
+service: Content SEO for a new website
+timeline: "Aug to Dec 2025"
+role: Content strategy, writing and on-page SEO
+problem: >-
+  The school launched on a new domain with no history and no links. In its first month it had an estimated 132 organic
+  visits.
+leaking: >-
+  Course searches such as "learn Quran online" are crowded with academies that have years of content behind them.
+  A new site cannot rank for those in its first months, so it needed traffic it could win sooner.
+approach: >-
+  Start with the questions people ask in daily practice, then move toward the courses. Clear answers can rank before
+  a domain has any age.
+work:
+  - Planned content around wudu, duas, the Islamic calendar and Tajweed tips
+  - "Wrote and published 70 articles in five months"
+  - Added articles from October for people looking for a course
+  - Set up categories, menus, URLs and on-page SEO for every page
+  - Linked each article to its courses and tracked rankings in four countries
+kept: >-
+  A content plan, 70 published articles, a clear site structure, internal links to every course and rank tracking
+  in four markets.
+metrics:
+  - value: "5,372 → 45,022"
+    label: "Estimated monthly visits, September to December 2025"
+  - value: "132"
+    label: Estimated visits in the first month
+  - value: "70"
+    label: Articles in five months
+  - value: "4"
+    label: "Markets tracked: UK, US, Canada and Australia"
+resultsNote: >-
+  These are Semrush estimates, because I had no access to Search Console or analytics. The month after the project
+  settled at about 33,300, and there is no enrolment data.
+differently: >-
+  Ask for Search Console access before the first article. Estimates show the direction, but only real data shows
+  which articles brought students.
+heroChart:
+  type: bars
+  title: Estimated monthly organic visits
+  source: Semrush
+  points:
+    - label: "Aug 2025"
+      value: 132
+      show: "132"
+    - label: Sep
+      value: 5372
+      show: "5,372"
+    - label: Oct
+      value: 14404
+      show: "14,404"
+    - label: Nov
+      value: 19391
+      show: "19,391"
+    - label: Dec
+      value: 45022
+      show: "45,022"
+heroCaption: Estimated organic traffic in the first five months of a new domain.
+resultsChart:
+  type: bars
+  title: Articles published each month
+  source: Project publishing log
+  points:
+    - label: "Aug 2025"
+      value: 6
+      show: "6"
+    - label: Sep
+      value: 17
+      show: "17"
+    - label: Oct
+      value: 23
+      show: "23"
+    - label: Nov
+      value: 19
+      show: "19"
+    - label: Dec
+      value: 5
+      show: "5"
+resultsCaption: "The best traffic month had the fewest new articles: earlier ones were maturing in search."

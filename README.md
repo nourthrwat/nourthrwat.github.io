@@ -31,7 +31,8 @@ Links and contact details are in `src/data/site.ts`. The call buttons open Whats
 | To change | Edit |
 | --- | --- |
 | Web projects | `src/content/projects/` |
-| Case studies and results | `src/content/case-studies/` |
+| SEO case study pages | `src/content/seo-case-studies/` |
+| Homepage results | `src/content/case-studies/` |
 | Client reviews | `src/content/testimonials/` |
 | FAQ | `src/data/faqs.ts` |
 | Services | `src/data/services.ts` |
@@ -59,6 +60,12 @@ featured: false
 
 `featured: true` puts it on the homepage. Leave out `url` and the card has no link. `draft: true` hides it.
 
+### Add an SEO case study
+
+Copy a file in `src/content/seo-case-studies/`. The file name becomes the address. The page, its card, the filter count, the charts and the sitemap entry are all made from that one file.
+
+Charts come in three types: `bars`, `horizontal` and `compare`. Change the numbers and the chart redraws itself.
+
 ### Add a review
 
 Copy a file in `src/content/testimonials/`, paste the review word for word, and set the project, date and order.
@@ -80,7 +87,6 @@ These pages are already wired up. Create the file and its links appear on their 
 | File in `src/pages/` | Where it gets linked |
 | --- | --- |
 | `about.astro` | Menu, footer |
-| `seo-case-studies.astro` | Homepage, footer |
 | `paid-ads-case-studies.astro` | Homepage, footer |
 | `services/seo-aeo-geo.astro` | Service card |
 | `services/web-design.astro` | Service card |

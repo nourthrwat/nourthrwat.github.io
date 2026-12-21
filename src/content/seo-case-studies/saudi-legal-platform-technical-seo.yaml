@@ -1,0 +1,101 @@
+order: 7
+category: Technical SEO
+title: How a Saudi legal platform became readable to Google
+line: "Google can now read 5 of 5 re-tested pages"
+description: >-
+  Every page of a Saudi legal platform sent Google an empty loading screen. I traced the cause, specified the fix
+  and re-tested it live on five pages.
+number: "0 → 5"
+numberLabel: "of 5 re-tested pages now show Google their text"
+cardLabel: "of 5 pages"
+industry: Online legal services platform
+country: Saudi Arabia
+service: Technical SEO
+timeline: "Aug to Nov 2026, ongoing"
+role: Technical diagnosis, developer specifications and testing
+problem: >-
+  The platform worked for visitors but was almost invisible to Google. In July 2026 only 17 of its 52 known pages
+  were indexed, and under 5% of its Saudi clicks came from people who did not already know the brand.
+leaking: >-
+  The site builds its pages in the browser. Every URL sent Google the same empty loading screen, with no heading,
+  no text and no links. The page titles were correct, which is why earlier audits had missed it.
+approach: >-
+  Put one fix ahead of everything else: the server has to send the real page. I could not change the code, so I
+  wrote each fix as a developer task with a clear pass or fail test.
+work:
+  - Compared the raw server response with the finished page on six URLs
+  - Specified the rendering fix with a test anyone can run
+  - "Ranked 14 technical issues and tracked them with the development team"
+  - "Documented 29 pages caught in duplicate and canonical conflicts"
+  - "Re-tested five pages live on 11 November 2026"
+kept: >-
+  A technical audit, a page-by-page rendering report, a ranked task list with pass conditions and a Search Console
+  baseline.
+metrics:
+  - value: "0 → 109"
+    label: Internal links Google receives on the blog hub
+  - value: "0 → 18"
+    label: Internal links on a service page
+  - value: "6 of 14"
+    label: "Technical issues closed by mid October 2026"
+  - value: "17 → 24"
+    label: "Pages indexed, while known pages grew from 52 to 150"
+resultsNote: >-
+  Indexing has not recovered yet. Google can read the pages now, but on 6 November 2026 126 of 150 known pages were
+  still not indexed and the duplicate page issues were open. I do not link this fix to any traffic gain.
+differently: >-
+  Agree a release log with the developers at the start. The date the fix went live was never recorded, so we cannot
+  measure how long Google took to react.
+heroChart:
+  type: bars
+  title: Internal links in the page Google receives
+  source: Server HTML tests
+  legend:
+    - "30 Sep 2026"
+    - "11 Nov 2026"
+  points:
+    - label: Blog hub
+      value: 109
+      show: "109"
+      previous: 0
+      previousShow: "0"
+    - label: Service page
+      value: 18
+      show: "18"
+      previous: 0
+      previousShow: "0"
+heroCaption: Links in the first response from the server, before and after the rendering fix.
+resultsChart:
+  type: bars
+  title: Indexed pages against known pages
+  source: Google Search Console
+  legend:
+    - Known pages
+    - Indexed pages
+  points:
+    - label: "24 Jul"
+      value: 17
+      show: "17"
+      previous: 52
+      previousShow: "52"
+    - label: "4 Aug"
+      value: 25
+      show: "25"
+      previous: 53
+      previousShow: "53"
+    - label: "4 Sep"
+      value: 24
+      show: "24"
+      previous: 65
+      previousShow: "65"
+    - label: "12 Oct"
+      value: 28
+      show: "28"
+      previous: 110
+      previousShow: "110"
+    - label: "6 Nov"
+      value: 24
+      show: "24"
+      previous: 150
+      previousShow: "150"
+resultsCaption: "Indexing is the next step: known pages grew while indexed pages stayed between 17 and 28."

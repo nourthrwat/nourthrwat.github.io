@@ -1,0 +1,17 @@
+---
+/** Prints a result such as "+1,871%", "120K" or "49 → 6,120" and counts up to it when it is seen. */
+interface Props {
+  value: string;
+  arrowClass?: string;
+}
+
+const { value, arrowClass = 'metric_arrow' } = Astro.props;
+const [first, second] = value.split(' → ');
+const split = (text: string) => text.match(/^([^\d]*)([\d.,]*\d)(.*)$/)?.slice(1);
+const to = split(second ?? first);
+const from = second ? split(first)?.[1] : undefined;
+// Whole phrases such as "6 of 14" are left as they are.
+const countable = to && !/\d/.test(to[2]);
+---
+
+{second && <>{first}<span class={arrowClass}>→</span></>}{countable ? <>{to[0]}<span data-count data-from={from}>{to[1]}</span>{to[2]}</> : (second ?? first)}
