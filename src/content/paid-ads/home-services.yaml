@@ -1,0 +1,46 @@
+order: 1
+title: A fair audience test, then all the budget on the winner
+line: "~17.6x return on closed sales"
+number: "~17.6x"
+numberLabel: closed sales against ad spend
+cardLabel: return on closed sales
+industry: Home services
+country: Egypt
+platform: Meta Ads, click to WhatsApp
+timeline: "5 Nov to 3 Dec 2026"
+challenge: >-
+  A high-ticket home service sold through WhatsApp chats. With a limited budget, the first question was which audience
+  actually buys.
+work: >-
+  Three audiences ran side by side with equal budgets and the same creative: lookalike, interest and location only.
+  Location only won on all five efficiency metrics, so it was scaled alone. Ice breakers and qualifying questions
+  were added to help the sales team.
+result: "Cost per conversation fell 31%, from EGP 22.46 to EGP 15.41, once the winner ran alone."
+metrics:
+  - value: "EGP 28.4K"
+    label: Ad spend, from Ads Manager
+  - value: "1,305"
+    label: WhatsApp conversations, from Ads Manager
+  - value: "~EGP 500K"
+    label: Closed sales, from the CRM
+note: Return is closed sales in the CRM divided by ad spend, so it is calculated and rounded.
+chart:
+  type: bars
+  title: Cost per WhatsApp conversation, EGP
+  source: Meta Ads Manager
+  points:
+    - label: Interest
+      value: 26.1
+      show: "26.10"
+      muted: true
+    - label: Lookalike
+      value: 24.73
+      show: "24.73"
+      muted: true
+    - label: Location only, in the test
+      value: 22.46
+      show: "22.46"
+    - label: Location only, scaled
+      value: 15.41
+      show: "15.41"
+caption: The three audiences in the test, then the winner running alone. Lower is better.

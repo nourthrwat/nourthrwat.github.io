@@ -1,0 +1,39 @@
+order: 4
+title: One Google campaign, bidding for order value
+line: "~8.6x return on store sales"
+number: "~8.6x"
+numberLabel: store sales against ad spend
+cardLabel: return on store sales
+industry: Sanitary ware online store
+country: Saudi Arabia
+platform: Google Ads, Performance Max
+timeline: "9 Apr to 7 May 2025"
+challenge: >-
+  An online store with expensive carts needed profitable orders from people already searching.
+work: >-
+  One Performance Max campaign with target return bidding. Results were checked in the store’s own Salla dashboard,
+  not only in Google Ads.
+result: "48 orders with an average value of about SAR 1,137, confirmed in the store."
+metrics:
+  - value: "SAR 6,358"
+    label: Ad spend, from Google Ads
+  - value: "SAR 54,586"
+    label: Store sales, from Salla
+  - value: "48"
+    label: Orders, from Salla
+note: >-
+  Google Ads reported a higher return of 14.27x because it counts every tracked action, so the lower store figure is
+  used here. The Salla figure covers the whole store, and it was about 30% below the previous period.
+chart:
+  type: bars
+  title: Ad spend against store sales, SAR
+  source: Google Ads and Salla
+  points:
+    - label: Ad spend
+      value: 6358
+      show: "6,358"
+      muted: true
+    - label: Store sales
+      value: 54586
+      show: "54,586"
+caption: Spend and store sales in the same four weeks.

@@ -1,0 +1,26 @@
+---
+/** Opens a chart or screenshot in a larger view. Add it once to a page that uses frames. */
+---
+
+<dialog class="lightbox" aria-label="Enlarged view">
+  <form method="dialog"><button class="lightbox_close">Close <span aria-hidden="true">×</span></button></form>
+  <div class="lightbox_image"></div>
+  <p class="lightbox_caption"></p>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+  document.querySelectorAll<HTMLButtonElement>('.frame_zoom').forEach((button) =>
+    button.addEventListener('click', () => {
+      const frame = button.closest('.frame');
+      const content = frame?.querySelector('.chart, .frame_image');
+      if (!dialog || !frame || !content) return;
+      const copy = content.cloneNode(true) as HTMLElement;
+      if (copy instanceof HTMLImageElement) copy.sizes = '100vw';
+      dialog.querySelector('.lightbox_image')!.replaceChildren(copy);
+      dialog.querySelector('.lightbox_caption')!.textContent = frame.querySelector('.frame_caption')!.textContent;
+      dialog.showModal();
+    }),
+  );
+  dialog?.addEventListener('click', (event) => event.target === dialog && dialog.close());
+</script>

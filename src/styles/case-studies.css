@@ -69,6 +69,9 @@ html:has(.lightbox[open]){overflow:hidden}
 .lightbox_image .chart{min-height:min(68vh,720px)}
 .lightbox_caption{margin-top:16px;font-size:14px;color:var(--silver)}
 
+.frame_image{display:block;width:100%;height:auto}
+.lightbox_image .frame_image{border-radius:12px;max-height:78vh;object-fit:contain;background:#000}
+
 /* charts */
 .chart{display:flex;flex-direction:column;gap:28px;min-height:clamp(380px,48vw,640px);padding:28px 32px 24px}
 .is-results .chart{min-height:420px}

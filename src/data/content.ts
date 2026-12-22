@@ -10,5 +10,8 @@ export const getCaseStudies = async () =>
 export const getSeoCaseStudies = async () =>
   (await getCollection('seoCaseStudies', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 
+export const getPaidAds = async () =>
+  (await getCollection('paidAds', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+
 export const getTestimonials = async () =>
   (await getCollection('testimonials', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);

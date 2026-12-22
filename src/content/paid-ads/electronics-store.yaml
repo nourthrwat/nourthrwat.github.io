@@ -1,0 +1,42 @@
+order: 3
+title: Orders from two platforms on a small budget
+line: "~17x return on sales"
+number: "~17x"
+numberLabel: sales against ad spend
+cardLabel: return on sales
+industry: Mobile and electronics store
+country: Egypt
+platform: Meta Ads and Google Ads
+timeline: "21 May to 18 Jun 2025"
+challenge: >-
+  A store that sells online and by chat needed orders from a small budget split across two platforms.
+work: >-
+  Website sales, catalogue and messaging campaigns ran on Meta, while Google Ads caught people already searching
+  for a product.
+result: >-
+  87 orders and 138 conversations in four weeks. The website sales campaign reached a 45x purchase return.
+metrics:
+  - value: "EGP 7,676"
+    label: Ad spend across both platforms
+  - value: "EGP 130,765"
+    label: Sales, reported by the client
+  - value: "87"
+    label: Orders from Meta and Google
+note: >-
+  Return is the sales reported by the client divided by total ad spend. The 45x belongs to one small campaign with
+  34 purchases, so it is not the result of the whole account.
+chart:
+  type: bars
+  title: Orders by campaign
+  source: Meta Ads Manager and Google Ads
+  points:
+    - label: Meta catalogue
+      value: 38
+      show: "38"
+    - label: Meta website sales
+      value: 34
+      show: "34"
+    - label: Google Ads
+      value: 15
+      show: "15"
+caption: "Where the 87 orders came from."

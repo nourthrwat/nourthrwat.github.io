@@ -1,0 +1,137 @@
+---
+/**
+ * Private page to send to a client. It has no menu and no links to the rest of the site,
+ * nothing on the site links to it, it is left out of the sitemap and search engines are told not to index it.
+ */
+import '../styles/case-studies.css';
+import '../styles/paid-ads.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Chart from '../components/case-studies/Chart.astro';
+import ChartFrame from '../components/case-studies/ChartFrame.astro';
+import ImageFrame from '../components/case-studies/ImageFrame.astro';
+import Lightbox from '../components/case-studies/Lightbox.astro';
+import CallToAction from '../components/ui/CallToAction.astro';
+import StatNumber from '../components/ui/StatNumber.astro';
+import Words from '../components/ui/Words.astro';
+import { getPaidAds } from '../data/content';
+
+const cases = await getPaidAds();
+const message = "Hi Nour, I saw your paid ads case studies and I'd like to talk about my campaigns.";
+---
+
+<BaseLayout
+  title="Paid ads case studies · Nour"
+  description="Meta and Google Ads campaigns in Egypt, Saudi Arabia and Kuwait: the challenge, the work and the results."
+  image="/og-paid-ads.png"
+  noindex
+  standalone
+  {message}
+>
+  <section class="list-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <h1 class="list-hero_title"><Words text="Paid ads, measured in *results*" /></h1>
+        <p class="list-hero_intro">
+          {cases.length} projects on Meta and Google Ads for businesses in Egypt, Saudi Arabia and Kuwait. The main
+          numbers come from the ad accounts, the stores and the clients.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ads-cards" aria-label="Overview">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="cs-grid">
+          {
+            cases.map(({ id, data }, index) => (
+              <a class="cs-card" href={`#${id}`} data-reveal style={`--i:${index % 3}`}>
+                <span class="cs-card_media" aria-hidden="true"><Chart chart={data.chart} compact /></span>
+                <span class="cs-card_body">
+                  <span class="cs-card_stat">
+                    <span class="cs-card_number"><StatNumber value={data.number} /></span>
+                    <span class="cs-card_label">{data.cardLabel}</span>
+                  </span>
+                  <span class="cs-card_title">{data.title}</span>
+                  <span class="cs-card_meta">{data.industry} · {data.country}</span>
+                  <span class="cs-card_foot">
+                    <span class="tag">{data.platform}</span>
+                    <span class="cs-card_read">See the details <span aria-hidden="true">↓</span></span>
+                  </span>
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {
+    cases.map(({ id, data }, index) => (
+      <section class="ads-case" id={id} aria-labelledby={`${id}-title`}>
+        <div class="padding-global">
+          <div class="container-large">
+            <div class="ads-case_head">
+              <div class="case-section_head">
+                <p class="case-section_index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+                <h2 class="ads-case_title" id={`${id}-title`} data-words><Words text={data.title} /></h2>
+              </div>
+              <div class="ads-case_stat" data-reveal>
+                <p class="ads-case_number"><StatNumber value={data.number} /></p>
+                <p class="ads-case_label">{data.numberLabel}</p>
+              </div>
+            </div>
+            <dl class="snapshot ads-case_facts" data-reveal>
+              {[
+                ['Industry', data.industry],
+                ['Country', data.country],
+                ['Platform', data.platform],
+                ['Timeline', data.timeline],
+              ].map(([label, value]) => (
+                <div class="snapshot_item">
+                  <dt class="snapshot_label">{label}</dt>
+                  <dd class="snapshot_value">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="grid-12 ads-case_body">
+              <div class="ads-case_text">
+                {[
+                  ['The challenge', data.challenge],
+                  ['What was done', data.work],
+                  ['The result', data.result],
+                ].map(([title, text]) => (
+                  <div class="ads-case_block" data-reveal>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                ))}
+              </div>
+              <div class="ads-case_proof">
+                <div class="metrics">
+                  {data.metrics.map(({ value, label }, i) => (
+                    <div class:list={['metric', { 'is-wide': data.metrics.length % 2 === 1 && i === data.metrics.length - 1 }]} data-reveal style={`--i:${i % 2}`}>
+                      <p class="metric_value"><StatNumber value={value} /></p>
+                      <p class="metric_label">{label}</p>
+                    </div>
+                  ))}
+                </div>
+                <ChartFrame chart={data.chart} caption={data.caption} size="results" />
+                {data.image && <ImageFrame image={data.image} alt={data.imageAlt ?? ''} caption={data.imageCaption ?? ''} />}
+                {data.note && (
+                  <div class="case-note" data-reveal>
+                    <h3 class="case-note_title">About these numbers</h3>
+                    <p>{data.note}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+  <CallToAction short {message} />
+  <Lightbox />
+</BaseLayout>

@@ -10,5 +10,5 @@ if (missing.length) {
 export default defineConfig({
   site: site.url,
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  integrations: [sitemap({ filter: (page) => !['/404', '/paid-ads/'].some((hidden) => page.includes(hidden)) })],
 });

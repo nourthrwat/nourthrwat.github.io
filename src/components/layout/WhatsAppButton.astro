@@ -2,7 +2,8 @@
 import Icon from '../ui/Icon.astro';
 import { site, whatsappUrl } from '../../data/site';
 
-const href = whatsappUrl(site.whatsappMessage);
+const { message = site.whatsappMessage } = Astro.props as { message?: string };
+const href = whatsappUrl(message);
 ---
 
 {

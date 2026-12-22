@@ -1,0 +1,17 @@
+---
+import logo from '../../assets/logo.svg?url';
+import BookingButton from '../ui/BookingButton.astro';
+
+const { message } = Astro.props as { message?: string };
+---
+
+<header class="navbar_component is-standalone">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="navbar_container">
+        <span class="navbar_logo"><img src={logo} alt="nur." width="69" height="24" /></span>
+        <BookingButton class="is-small navbar_cta" {message} />
+      </div>
+    </div>
+  </div>
+</header>

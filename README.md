@@ -66,6 +66,10 @@ Copy a file in `src/content/seo-case-studies/`. The file name becomes the addres
 
 Charts come in three types: `bars`, `horizontal` and `compare`. Change the numbers and the chart redraws itself.
 
+### Private paid ads page
+
+`/paid-ads/` is a page to send to a client. Its text and numbers are in `src/content/paid-ads/`. It has no menu, nothing links to it, and it is hidden from search engines. Anyone with the link can open it, and its content is visible in this repository.
+
 ### Add a review
 
 Copy a file in `src/content/testimonials/`, paste the review word for word, and set the project, date and order.

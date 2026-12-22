@@ -1,0 +1,65 @@
+order: 2
+title: Scaling a coffee brand with a profit floor
+line: "6.94x purchase return in one month"
+number: "6.94x"
+numberLabel: purchase return on ad spend
+cardLabel: purchase return
+industry: Turkish coffee and frappe
+country: Egypt
+platform: Meta Ads, Shopify
+timeline: "One month of ads, 90 days of store sales"
+challenge: >-
+  Earlier campaigns struggled on EGP 300 to 500 a day. The brand keeps about a 50% margin and needed to grow without
+  buying sales at a loss.
+work: >-
+  Break-even return (2.0x) became the rule for every budget decision. The account was built around catalogue sales,
+  with enough daily budget for Meta to learn.
+result: >-
+  430 online purchases at EGP 354 each, about 3.5 times above break-even. In the store itself, 90-day sales reached
+  EGP 3.45M, up 407% on the 90 days before.
+metrics:
+  - value: "EGP 152K"
+    label: Ad spend, from Ads Manager
+  - value: "EGP 1.06M"
+    label: Purchase value, from Ads Manager
+  - value: "EGP 3.45M"
+    label: "Store sales in 90 days, from Shopify"
+  - value: "3,523"
+    label: "Orders in 90 days, from Shopify"
+  - value: "EGP 102.6K"
+    label: "Best single day, 68 orders, from Shopify"
+note: >-
+  The Shopify figures cover all sales channels, not only ads, so they show how the brand grew, not what the ads
+  alone returned.
+chart:
+  type: bars
+  title: Purchase return against break-even
+  source: Meta Ads Manager
+  points:
+    - label: Break-even
+      value: 2.0
+      show: "2.0x"
+      muted: true
+    - label: "No. 1"
+      value: 8.63
+      show: "8.63x"
+    - label: "No. 2"
+      value: 9.21
+      show: "9.21x"
+    - label: "No. 3"
+      value: 8.57
+      show: "8.57x"
+    - label: "No. 4"
+      value: 4.73
+      show: "4.73x"
+    - label: "No. 5"
+      value: 12.99
+      show: "12.99x"
+    - label: "No. 6"
+      value: 5.64
+      show: "5.64x"
+caption: "Six of the campaigns behind the 6.94x average. Every one stayed above the break-even line."
+image: "../../assets/paid-ads/coffee-shopify-90-days.png"
+imageAlt: "Shopify dashboard for the last 90 days: total sales EGP 3.45M, up 407%, and 3,523 orders"
+imageCaption: >-
+  The brand’s own Shopify dashboard, September to December 2026. The dotted line is the 90 days before.

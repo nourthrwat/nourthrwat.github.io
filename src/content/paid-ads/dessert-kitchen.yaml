@@ -1,0 +1,42 @@
+order: 5
+title: Meeting buyers where they already order
+line: "1,557 conversations at about $2.11 each"
+number: "1,557"
+numberLabel: messaging conversations
+cardLabel: conversations
+industry: Dessert and central kitchen
+country: Kuwait
+platform: Meta Ads, messaging and calls
+timeline: "Jan to Apr 2026"
+challenge: >-
+  A local kitchen that sells through WhatsApp and phone calls, with a small Instagram audience.
+work: >-
+  Messaging and click-to-call campaigns matched the way local customers order, with a small website sales test beside
+  them.
+result: >-
+  1,557 conversations at about $2.11 each and 145 phone calls. The Instagram audience grew 47%.
+metrics:
+  - value: "$3,697"
+    label: Ad spend, from Ads Manager
+  - value: "145"
+    label: Calls placed, from Ads Manager
+  - value: "2,465 → 3,617"
+    label: Instagram followers
+note: >-
+  Conversations and calls are added up from the individual campaigns. Orders were not tracked, and the website sales
+  test brought no purchases.
+chart:
+  type: bars
+  title: Conversations by campaign
+  source: Meta Ads Manager
+  points:
+    - label: December campaign
+      value: 760
+      show: "760"
+    - label: WhatsApp campaign
+      value: 475
+      show: "475"
+    - label: February campaign
+      value: 309
+      show: "309"
+caption: "The three largest campaigns. Two smaller ones brought the other 13 conversations."

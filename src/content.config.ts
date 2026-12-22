@@ -132,4 +132,34 @@ const seoCaseStudies = defineCollection({
   }),
 });
 
-export const collections = { projects, caseStudies, seoCaseStudies, testimonials };
+/** Campaigns on the private page /paid-ads/. */
+const paidAds = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/paid-ads' }),
+  schema: ({ image }) =>
+    z.object({
+      order: z.number(),
+      title: z.string(),
+      line: z.string(),
+      number: z.string(),
+      numberLabel: z.string(),
+      cardLabel: z.string(),
+      industry: z.string(),
+      country: z.string(),
+      platform: z.string(),
+      timeline: z.string(),
+      challenge: z.string(),
+      work: z.string(),
+      result: z.string(),
+      metrics: z.array(z.object({ value: z.string(), label: z.string() })),
+      note: z.string().optional(),
+      chart,
+      caption: z.string(),
+      /** Optional screenshot, shown under the chart. */
+      image: image().optional(),
+      imageAlt: z.string().optional(),
+      imageCaption: z.string().optional(),
+      draft: z.boolean().default(false),
+    }),
+});
+
+export const collections = { projects, caseStudies, seoCaseStudies, paidAds, testimonials };

@@ -3,6 +3,7 @@ import '../../styles/case-studies.css';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseCard from '../../components/case-studies/CaseCard.astro';
+import Lightbox from '../../components/case-studies/Lightbox.astro';
 import ChartFrame from '../../components/case-studies/ChartFrame.astro';
 import CallToAction from '../../components/ui/CallToAction.astro';
 import StatNumber from '../../components/ui/StatNumber.astro';
@@ -164,11 +165,7 @@ const schema = [
     </div>
   </section>
   <CallToAction short />
-  <dialog class="lightbox" aria-label="Enlarged chart">
-    <form method="dialog"><button class="lightbox_close">Close <span aria-hidden="true">×</span></button></form>
-    <div class="lightbox_image"></div>
-    <p class="lightbox_caption"></p>
-  </dialog>
+  <Lightbox />
 </BaseLayout>
 
 <script>
@@ -190,18 +187,4 @@ const schema = [
     { rootMargin: '-30% 0px -60% 0px' },
   );
   document.querySelectorAll('.case-section').forEach((section) => observer.observe(section));
-
-  // Enlarge a chart.
-  const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
-  document.querySelectorAll<HTMLButtonElement>('.frame_zoom').forEach((button) =>
-    button.addEventListener('click', () => {
-      const frame = button.closest('.frame');
-      const chart = frame?.querySelector('.chart');
-      if (!dialog || !frame || !chart) return;
-      dialog.querySelector('.lightbox_image')!.replaceChildren(chart.cloneNode(true));
-      dialog.querySelector('.lightbox_caption')!.textContent = frame.querySelector('.frame_caption')!.textContent;
-      dialog.showModal();
-    }),
-  );
-  dialog?.addEventListener('click', (event) => event.target === dialog && dialog.close());
 </script>

@@ -1,0 +1,66 @@
+order: 6
+title: Building the audience first, then taking the orders
+line: "1.57M impressions and 678 conversations"
+number: "1.57M"
+numberLabel: "impressions across 133 campaigns"
+cardLabel: impressions
+industry: Seafood restaurant
+country: Kuwait
+platform: Meta Ads, full funnel
+timeline: "Sep 2025 to Mar 2026"
+challenge: A restaurant that needed both reach and orders, including during Ramadan.
+work: >-
+  Awareness, video and profile visit campaigns warmed people up, then messaging campaigns took the orders. Creator
+  content helped build trust.
+result: "678 conversations at $3.83 each, and 1,308 Instagram follows from ads."
+metrics:
+  - value: "$6,040"
+    label: Ad spend for the account, from Ads Manager
+  - value: "678"
+    label: Messaging conversations, from Ads Manager
+  - value: "2.95%"
+    label: Click-through rate on messaging ads
+  - value: "1,308"
+    label: Instagram follows from ads
+note: >-
+  Messaging figures cover 1 September 2025 to 9 March 2026. The account totals may cover a different period, because
+  the date range was not recorded. Orders were not tracked.
+chart:
+  type: bars
+  title: Cost per conversation by campaign, $
+  source: Meta Ads Manager
+  points:
+    - label: "1"
+      value: 2.49
+      show: "2.49"
+    - label: "2"
+      value: 5.74
+      show: "5.74"
+    - label: "3"
+      value: 4.0
+      show: "4.00"
+    - label: "4"
+      value: 3.66
+      show: "3.66"
+    - label: "5"
+      value: 5.77
+      show: "5.77"
+    - label: "6"
+      value: 2.15
+      show: "2.15"
+    - label: "7"
+      value: 3.98
+      show: "3.98"
+    - label: "8"
+      value: 3.48
+      show: "3.48"
+    - label: "9"
+      value: 1.9
+      show: "1.90"
+    - label: "10"
+      value: 2.05
+      show: "2.05"
+    - label: "11"
+      value: 3.43
+      show: "3.43"
+caption: "Eleven messaging campaigns. The average across all of them was $3.83."
