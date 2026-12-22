@@ -24,11 +24,12 @@ const social = [
           {footerNav.map(({ label, href }) => <a class="footer_link" href={href}>{label}</a>)}
         </nav>
         {
-          social.length > 0 && (
+          (social.length > 0 || site.email) && (
             <nav class="footer_social" aria-label="Elsewhere">
               {social.map(({ label, href }) => (
                 <a class="footer_link" href={href} target="_blank" rel="noopener">{label}</a>
               ))}
+              {site.email && <a class="footer_link" href={`mailto:${site.email}`}>{site.email}</a>}
             </nav>
           )
         }

@@ -20,6 +20,11 @@ export const site = {
   whatsappNumber: '201200417308',
   whatsappMessage: "Hi Nour, I found you on your website and I'd like to talk about my site.",
 
+  /** Used by the WhatsApp links on the private /paid-ads/ pages. */
+  paidAdsMessage: "Hi Nour, I saw your paid ads case studies and I'd like to talk about my campaigns.",
+  /** Shown in the footer of every page once filled in. */
+  email: '',
+
   linkedin: 'https://www.linkedin.com/in/nour-thrwat-567a5b202/',
   upwork: 'https://www.upwork.com/freelancers/~01111fc9636d666b1f',
 };

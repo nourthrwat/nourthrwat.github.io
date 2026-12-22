@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Chart from './Chart.astro';
+import StatNumber from '../ui/StatNumber.astro';
+
+interface Props {
+  item: CollectionEntry<'paidAds'>;
+  index?: number;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { item, index = 0, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = item;
+---
+
+<a class="cs-card" href={`/paid-ads/${item.id}/`} data-reveal style={`--i:${index % 3}`}>
+  <span class="cs-card_media" aria-hidden="true"><Chart chart={data.chart} compact /></span>
+  <span class="cs-card_body">
+    <span class="cs-card_stat"><span class="cs-card_number"><StatNumber value={data.number} /></span><span class="cs-card_label">{data.cardLabel}</span></span>
+    <Heading class="cs-card_title">{data.title}</Heading>
+    <span class="cs-card_meta">{data.industry} · {data.country}</span>
+    <span class="cs-card_foot">
+      <span class="tag">{data.platform}</span>
+      <span class="cs-card_read">Read the case study <span aria-hidden="true">→</span></span>
+    </span>
+  </span>
+</a>

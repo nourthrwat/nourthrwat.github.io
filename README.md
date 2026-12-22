@@ -68,7 +68,7 @@ Charts come in three types: `bars`, `horizontal` and `compare`. Change the numbe
 
 ### Private paid ads page
 
-`/paid-ads/` is a page to send to a client. Its text and numbers are in `src/content/paid-ads/`. It has no menu, nothing links to it, and it is hidden from search engines. Anyone with the link can open it, and its content is visible in this repository.
+`/paid-ads/` is a list to send to a client, with one page per case study. Its text and numbers are in `src/content/paid-ads/`. These pages have no menu and link only to each other. Nothing else links to them, and they are hidden from search engines. Anyone with the link can open it, and its content is visible in this repository.
 
 ### Add a review
 

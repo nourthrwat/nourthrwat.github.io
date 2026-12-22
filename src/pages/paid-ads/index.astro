@@ -1,0 +1,48 @@
+---
+/**
+ * Private pages to send to a client: this list and one page per case study.
+ * They link only to each other. Nothing else on the site links to them, they are left out of the sitemap
+ * and search engines are told not to index them.
+ */
+import '../../styles/case-studies.css';
+import '../../styles/paid-ads.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PaidAdCard from '../../components/case-studies/PaidAdCard.astro';
+import CallToAction from '../../components/ui/CallToAction.astro';
+import Words from '../../components/ui/Words.astro';
+import { getPaidAds } from '../../data/content';
+import { site } from '../../data/site';
+
+const cases = await getPaidAds();
+const message = site.paidAdsMessage;
+---
+
+<BaseLayout
+  title="Paid ads case studies · Nour"
+  description="Meta and Google Ads campaigns in Egypt, Saudi Arabia and Kuwait: the challenge, the work and the results."
+  image="/og-paid-ads.png"
+  noindex
+  standalone
+  {message}
+>
+  <section class="list-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <h1 class="list-hero_title"><Words text="Paid ads, measured in *results*" /></h1>
+        <p class="list-hero_intro">
+          {cases.length} projects on Meta and Google Ads for businesses in Egypt, Saudi Arabia and Kuwait. The main
+          numbers come from the ad accounts, the stores and the clients.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ads-cards" aria-label="Case studies">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="cs-grid">{cases.map((item, index) => <PaidAdCard {item} {index} headingLevel="h2" />)}</div>
+      </div>
+    </div>
+  </section>
+  <CallToAction short {message} />
+</BaseLayout>
