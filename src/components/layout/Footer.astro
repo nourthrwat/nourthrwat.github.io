@@ -17,19 +17,22 @@ const social = [
         <div class="footer_brand">
           <img src={logo} alt="nur." width="81" height="28" />
           <p class="text-size-small text-color-muted" style="max-width: 36ch">
-            SEO, AEO and GEO for Arabic and English websites. Based in Cairo, Egypt.
+            Paid ads, SEO, AEO and GEO, in Arabic and English. Based in Cairo, Egypt.
           </p>
+          <address class="footer_contact">
+            {site.whatsappNumber && <a class="footer_link" href={`tel:+${site.whatsappNumber}`}>{site.phoneLabel}</a>}
+            {site.email && <a class="footer_link" href={`mailto:${site.email}`}>{site.email}</a>}
+          </address>
         </div>
         <nav class="footer_links" aria-label="Footer">
           {footerNav.map(({ label, href }) => <a class="footer_link" href={href}>{label}</a>)}
         </nav>
         {
-          (social.length > 0 || site.email) && (
+          social.length > 0 && (
             <nav class="footer_social" aria-label="Elsewhere">
               {social.map(({ label, href }) => (
                 <a class="footer_link" href={href} target="_blank" rel="noopener">{label}</a>
               ))}
-              {site.email && <a class="footer_link" href={`mailto:${site.email}`}>{site.email}</a>}
             </nav>
           )
         }

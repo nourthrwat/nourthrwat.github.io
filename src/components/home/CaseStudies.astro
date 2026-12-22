@@ -1,9 +1,16 @@
 ---
+import '../../styles/case-studies.css';
 import Words from '../ui/Words.astro';
-import { getCaseStudies } from '../../data/content';
-import { caseStudyLinks } from '../../data/navigation';
+import CaseCard from '../case-studies/CaseCard.astro';
+import PaidAdCard from '../case-studies/PaidAdCard.astro';
+import { getPaidAds, getSeoCaseStudies } from '../../data/content';
 
-const studies = (await getCaseStudies()).filter(({ data }) => data.featured);
+// The studies shown on the homepage, by file name.
+const ads = ['home-services', 'electronics-store', 'sanitary-ware-store'];
+const seo = ['restricted-industry-clinic-seo', 'uae-interior-design-seo', 'perfume-store-product-page-seo'];
+
+const paidAds = (await getPaidAds()).filter(({ id }) => ads.includes(id));
+const seoStudies = (await getSeoCaseStudies()).filter(({ id }) => seo.includes(id));
 ---
 
 <section class="section_cases" id="case-studies">
@@ -12,25 +19,20 @@ const studies = (await getCaseStudies()).filter(({ data }) => data.featured);
       <div class="grid-12 section-header">
         <h2 class="heading-style-h2 section-header_title" data-words><Words text="Results from real projects" /></h2>
       </div>
-      <div class="cases_grid">
-        {
-          studies.map(({ data: { title, client, channel, metric, study } }, index) => (
-            <article class="case-card" data-reveal style={`--i:${index}`}>
-              <p class="case-card_number">{metric.prefix}<span data-count>{metric.value}</span>{metric.suffix}</p>
-              <h3 class="heading-style-h4">{study ? <a class="case-card_link" href={`/seo-case-studies/${study}/`}>{title}</a> : title}</h3>
-              <p class="text-size-small text-color-muted">{client}</p>
-              <div class="case-card_foot"><span class="tag">{channel}</span></div>
-            </article>
-          ))
-        }
+      <div class="cases_group">
+        <div class="cases_group-head">
+          <h3 class="heading-style-h4">Paid ads</h3>
+          <a class="text-link" href="/paid-ads/">All paid ads case studies →</a>
+        </div>
+        <div class="cs-grid">{paidAds.map((item, index) => <PaidAdCard {item} {index} headingLevel="h4" />)}</div>
       </div>
-      {
-        caseStudyLinks.length > 0 && (
-          <div class="link-row">
-            {caseStudyLinks.map(({ label, href }) => <a class="text-link" href={href}>{label} →</a>)}
-          </div>
-        )
-      }
+      <div class="cases_group">
+        <div class="cases_group-head">
+          <h3 class="heading-style-h4">SEO</h3>
+          <a class="text-link" href="/seo-case-studies/">All SEO case studies →</a>
+        </div>
+        <div class="cs-grid">{seoStudies.map((study, index) => <CaseCard {study} {index} headingLevel="h4" />)}</div>
+      </div>
     </div>
   </div>
 </section>

@@ -10,15 +10,16 @@ export const site = {
   url: 'https://nourthrwat.github.io',
   name: 'nur.',
   person: 'Nour Eldin Yahia Kamal',
-  title: 'Nour · SEO, AEO and GEO consultant',
+  title: 'Nour · Paid ads, SEO, AEO and GEO',
   description:
-    'I help businesses strengthen their organic search presence and become more visible across Google, answer engines and AI-powered discovery platforms.',
+    'I help businesses get more customers from Meta and Google Ads, Google search and AI answers, in Arabic and English.',
 
   /** Calendly link. While empty, the call buttons go to WhatsApp, or to the call section if that is empty too. */
   bookingUrl: '',
   /** International format, digits only, e.g. 201234567890 */
   whatsappNumber: '201200417308',
-  whatsappMessage: "Hi Nour, I found you on your website and I'd like to talk about my site.",
+  phoneLabel: '+20 120 041 7308',
+  whatsappMessage: "Hi Nour, I found you on your website and I'd like to talk about growing my business.",
 
   /** Used by the WhatsApp links on the private /paid-ads/ pages. */
   paidAdsMessage: "Hi Nour, I saw your paid ads case studies and I'd like to talk about my campaigns.",

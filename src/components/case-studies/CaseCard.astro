@@ -6,7 +6,7 @@ import StatNumber from '../ui/StatNumber.astro';
 interface Props {
   study: CollectionEntry<'seoCaseStudies'>;
   index?: number;
-  headingLevel?: 'h2' | 'h3';
+  headingLevel?: 'h2' | 'h3' | 'h4';
 }
 
 const { study, index = 0, headingLevel: Heading = 'h3' } = Astro.props;

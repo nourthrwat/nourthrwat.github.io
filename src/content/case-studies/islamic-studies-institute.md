@@ -9,5 +9,4 @@ metric:
   suffix: "%"
 order: 4
 showInResults: true
-featured: true
 ---

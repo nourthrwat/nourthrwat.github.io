@@ -7,8 +7,11 @@ import { site } from '../../data/site';
   <div class="padding-global">
     <div class="container-large">
       <img src={logo} alt="nur." width="81" height="28" />
-      <p class="text-size-small text-color-muted">Paid ads, SEO and web design. Based in Cairo, Egypt.</p>
-      {site.email && <a class="footer_link" href={`mailto:${site.email}`}>{site.email}</a>}
+      <p class="text-size-small text-color-muted">Paid ads, SEO, AEO and GEO. Based in Cairo, Egypt.</p>
+      <address class="footer_contact">
+        {site.whatsappNumber && <a class="footer_link" href={`tel:+${site.whatsappNumber}`}>{site.phoneLabel}</a>}
+        {site.email && <a class="footer_link" href={`mailto:${site.email}`}>{site.email}</a>}
+      </address>
     </div>
   </div>
 </footer>

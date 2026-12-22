@@ -2,25 +2,6 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      description: z.string(),
-      image: image(),
-      /** Live site. Leave out and the card shows without a link. */
-      url: z.url().optional(),
-      industry: z.string(),
-      country: z.string().optional(),
-      /** Lower numbers come first. */
-      order: z.number(),
-      /** Show on the homepage. */
-      featured: z.boolean().default(false),
-      draft: z.boolean().default(false),
-    }),
-});
-
 const caseStudies = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/case-studies' }),
   schema: z.object({
@@ -35,12 +16,10 @@ const caseStudies = defineCollection({
       suffix: z.string().default(''),
     }),
     order: z.number(),
-    /** File name of the full study in seo-case-studies, if there is one. */
-    study: z.string().optional(),
+    /** Address of the full study, if there is one. */
+    href: z.string().optional(),
     /** Show in "Selected results" near the top of the homepage. */
     showInResults: z.boolean().default(false),
-    /** Show in "Results from real projects" on the homepage. */
-    featured: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });
@@ -49,8 +28,6 @@ const testimonials = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
   schema: z.object({
     quote: z.string(),
-    /** What the project was. */
-    project: z.string(),
     /** Month and year the project ended. */
     date: z.string(),
     rating: z.number().int().min(1).max(5).default(5),
@@ -162,4 +139,4 @@ const paidAds = defineCollection({
     }),
 });
 
-export const collections = { projects, caseStudies, seoCaseStudies, paidAds, testimonials };
+export const collections = { caseStudies, seoCaseStudies, paidAds, testimonials };

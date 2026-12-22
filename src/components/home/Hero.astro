@@ -2,7 +2,6 @@
 import Words from '../ui/Words.astro';
 import { Image } from 'astro:assets';
 import portrait from '../../assets/nour-portrait.jpg';
-import BookingButton from '../ui/BookingButton.astro';
 import Icon from '../ui/Icon.astro';
 
 const trust = [
@@ -24,18 +23,15 @@ const trust = [
       <div class="hero_component">
         <div class="hero_content">
           <div class="hero_text">
-            <p class="text-style-eyebrow">SEO · AEO · GEO for Arabic and English websites</p>
-            <h1 class="hero_heading"><Words text="Search visibility that *moves* businesses forward." /></h1>
+            <p class="text-style-eyebrow">Paid ads · SEO · AEO · GEO</p>
+            <h1 class="hero_heading"><Words text="More customers from *ads* and *search*." /></h1>
             <p class="text-size-large text-color-muted hero_sub">
-              I help businesses strengthen their organic search presence and become more visible across Google, answer
-              engines, and AI-powered discovery platforms.
+              I run Meta and Google Ads, and I improve how your business shows up on Google and in AI answers. In Arabic
+              and in English.
             </p>
             <div class="hero_actions">
-              <div class="cta_group">
-                <BookingButton label="Book a discovery call" />
-                <p class="cta_note">Free · 30 minutes · No commitment</p>
-              </div>
-              <a class="button is-secondary" href="#case-studies">Explore my work</a>
+              <a class="button" href="/paid-ads/">Paid ads case studies</a>
+              <a class="button is-secondary" href="/seo-case-studies/">SEO, AEO &amp; GEO case studies</a>
             </div>
           </div>
           <ul class="hero_trust text-size-small text-weight-medium">
@@ -46,8 +42,7 @@ const trust = [
           <Image
             class="hero_image"
             src={portrait}
-            alt="Portrait of Nour, SEO, AEO and GEO consultant, smiling in a black T-shirt"
-           
+            alt="Portrait of Nour, smiling in a black T-shirt"
             loading="eager"
             fetchpriority="high"
           />

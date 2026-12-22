@@ -20,20 +20,14 @@ const ready = (links: Link[]) => links.filter((link) => isReady(link.href));
 
 export const mainNav = ready([
   { label: 'Services', href: '/#services' },
-  { label: 'Case studies', href: '/seo-case-studies/' },
-  { label: 'Web projects', href: '/web-projects/' },
+  { label: 'Paid ads', href: '/paid-ads/' },
+  { label: 'SEO, AEO & GEO', href: '/seo-case-studies/' },
   { label: 'About', href: '/about/' },
 ]);
 
 export const footerNav = ready([
   { label: 'Services', href: '/#services' },
+  { label: 'Paid ads case studies', href: '/paid-ads/' },
   { label: 'SEO case studies', href: '/seo-case-studies/' },
-  { label: 'Paid Ads case studies', href: '/paid-ads-case-studies/' },
-  { label: 'Web projects', href: '/web-projects/' },
   { label: 'About', href: '/about/' },
-]);
-
-export const caseStudyLinks = ready([
-  { label: 'All SEO case studies', href: '/seo-case-studies/' },
-  { label: 'All Paid Ads case studies', href: '/paid-ads-case-studies/' },
 ]);
