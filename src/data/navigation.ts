@@ -19,14 +19,12 @@ export const isReady = (href: string) => href.includes('#') || routes.has(href);
 const ready = (links: Link[]) => links.filter((link) => isReady(link.href));
 
 export const mainNav = ready([
-  { label: 'Services', href: '/#services' },
   { label: 'Paid ads', href: '/paid-ads/' },
   { label: 'SEO, AEO & GEO', href: '/seo-case-studies/' },
   { label: 'About', href: '/about/' },
 ]);
 
 export const footerNav = ready([
-  { label: 'Services', href: '/#services' },
   { label: 'Paid ads case studies', href: '/paid-ads/' },
   { label: 'SEO case studies', href: '/seo-case-studies/' },
   { label: 'About', href: '/about/' },

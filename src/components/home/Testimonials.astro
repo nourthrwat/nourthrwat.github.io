@@ -1,7 +1,6 @@
 ---
 import Words from '../ui/Words.astro';
 import { getTestimonials } from '../../data/content';
-import { site } from '../../data/site';
 
 const testimonials = await getTestimonials();
 ---
@@ -25,9 +24,6 @@ const testimonials = await getTestimonials();
                 </figcaption>
               </figure>
             ))}
-          </div>
-          <div class="link-row">
-            <a class="text-link" href={site.upwork} target="_blank" rel="noopener">See my Upwork profile →</a>
           </div>
         </div>
       </div>

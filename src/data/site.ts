@@ -27,7 +27,6 @@ export const site = {
   email: '',
 
   linkedin: 'https://www.linkedin.com/in/nour-thrwat-567a5b202/',
-  upwork: 'https://www.upwork.com/freelancers/~01111fc9636d666b1f',
 };
 
 /** True once the site runs on its own domain. */
