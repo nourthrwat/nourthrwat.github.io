@@ -1,4 +1,4 @@
-/* Private paid ads pages. Builds on case-studies.css. */
+/* Paid ads pages. Builds on case-studies.css. */
 .ads-cards{padding-block:0 128px}
 .ads-case_facts{grid-template-columns:repeat(4,1fr)}
 .ads-case_sections{padding-block:112px 128px;display:flex;flex-direction:column;gap:88px}
@@ -6,9 +6,6 @@
 .ads-case_section .case-section_head{grid-column:1 / span 4}
 .ads-case_content{grid-column:6 / span 7;display:flex;flex-direction:column;gap:32px;min-width:0}
 .ads-case_content .rich,.ads-case_content .metrics,.ads-case_content .case-note{margin:0}
-.navbar_component.is-standalone .navbar_container{justify-content:space-between}
-.footer_component.is-standalone{padding-block:48px}
-.footer_component.is-standalone .container-large{display:flex;align-items:center;justify-content:space-between;gap:24px}
 
 @media (max-width: 991px){
   .ads-cards{padding-bottom:96px}
@@ -24,6 +21,4 @@
   .ads-case_facts{grid-template-columns:1fr}
   .ads-case_facts .snapshot_item:nth-child(2){border-top:1px solid var(--border)}
   .ads-case_sections{padding-block:56px 72px;gap:56px}
-  .navbar_component.is-standalone .navbar_cta{display:inline-flex}
-  .footer_component.is-standalone .container-large{flex-direction:column;align-items:flex-start}
 }

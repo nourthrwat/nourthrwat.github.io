@@ -109,7 +109,7 @@ const seoCaseStudies = defineCollection({
   }),
 });
 
-/** Campaigns on the private page /paid-ads/. */
+/** Campaigns on /paid-ads/. */
 const paidAds = defineCollection({
   loader: glob({ pattern: '**/*.yaml', base: './src/content/paid-ads' }),
   schema: ({ image }) =>

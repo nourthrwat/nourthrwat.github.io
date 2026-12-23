@@ -48,7 +48,7 @@ Charts come in three types: `bars`, `horizontal` and `compare`. Change the numbe
 
 ### Paid ads pages
 
-`/paid-ads/` is a list to send to a client, with one page per case study. Its text and numbers are in `src/content/paid-ads/`. These pages have no menu and link only to each other. The rest of the site links to them, but they don't link back, and they are hidden from search engines. Anyone with the link can open it, and its content is visible in this repository.
+`/paid-ads/` lists the paid ads case studies, with one page per study. Text and numbers are in `src/content/paid-ads/`. These pages are hidden from search engines.
 
 ### Add a review
 

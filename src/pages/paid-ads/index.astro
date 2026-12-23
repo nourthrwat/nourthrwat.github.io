@@ -1,9 +1,5 @@
 ---
-/**
- * Pages to send to a client: this list and one page per case study.
- * They link only to each other. The homepage, menu and footer link here, but these pages do not link back.
- * They are left out of the sitemap and search engines are told not to index them.
- */
+/** Paid ads case studies. Left out of the sitemap, and search engines are told not to index these pages. */
 import '../../styles/case-studies.css';
 import '../../styles/paid-ads.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -22,7 +18,6 @@ const message = site.paidAdsMessage;
   description="Meta and Google Ads campaigns in Egypt, Saudi Arabia and Kuwait: the challenge, the work and the results."
   image="/og-paid-ads.png"
   noindex
-  standalone
   {message}
 >
   <section class="list-hero">

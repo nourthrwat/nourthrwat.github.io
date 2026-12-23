@@ -21,7 +21,7 @@ export const site = {
   phoneLabel: '+20 120 041 7308',
   whatsappMessage: "Hi Nour, I found you on your website and I'd like to talk about growing my business.",
 
-  /** Used by the WhatsApp links on the private /paid-ads/ pages. */
+  /** Used by the WhatsApp links on the /paid-ads/ pages. */
   paidAdsMessage: "Hi Nour, I saw your paid ads case studies and I'd like to talk about my campaigns.",
   /** Shown in the footer of every page once filled in. */
   email: '',

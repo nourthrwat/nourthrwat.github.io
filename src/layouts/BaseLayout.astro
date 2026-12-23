@@ -1,8 +1,6 @@
 ---
 import '../styles/global.css';
 import geist from '../assets/fonts/geist-latin.woff2?url';
-import StandaloneHeader from '../components/layout/StandaloneHeader.astro';
-import StandaloneFooter from '../components/layout/StandaloneFooter.astro';
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
 import WhatsAppButton from '../components/layout/WhatsAppButton.astro';
@@ -14,15 +12,13 @@ interface Props {
   /** Path to a share image in /public. */
   image?: string;
   noindex?: boolean;
-  /** For a page you send to someone on its own: no menu, no links to the rest of the site. */
-  standalone?: boolean;
   /** WhatsApp message for this page, instead of the one in src/data/site.ts. */
   message?: string;
   /** Extra structured data for this page. */
   schema?: Record<string, unknown>[];
 }
 
-const { title, description, image = '/og.png', noindex = false, standalone = false, message, schema = [] } = Astro.props;
+const { title, description, image = '/og.png', noindex = false, message, schema = [] } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const shareImage = new URL(image, site.url).href;
 const personId = `${site.url}/#person`;
@@ -82,7 +78,7 @@ const graph = {
     {(noindex || !siteIsLive) && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    {!standalone && <link rel="sitemap" href="/sitemap-index.xml" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="preload" href={geist} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
@@ -93,15 +89,15 @@ const graph = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    {!standalone && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {standalone ? <StandaloneHeader {message} /> : <Navbar />}
+    <Navbar />
     <main id="main">
       <slot />
     </main>
-    {standalone ? <StandaloneFooter /> : <Footer />}
+    <Footer />
     <WhatsAppButton {message} />
     <script>
       import '../scripts/motion';

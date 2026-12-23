@@ -3,9 +3,6 @@ import Words from '../ui/Words.astro';
 import { Image } from 'astro:assets';
 import portrait from '../../assets/nour-portrait.jpg';
 import Icon from '../ui/Icon.astro';
-import { getPaidAds, getSeoCaseStudies } from '../../data/content';
-
-const caseStudies = (await getPaidAds()).length + (await getSeoCaseStudies()).length;
 
 const trust = [
   {
@@ -13,10 +10,6 @@ const trust = [
     icon: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
   },
   { label: '100% Job Success', icon: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/>' },
-  {
-    label: `${caseStudies} ads and SEO case studies`,
-    icon: '<rect x="3.5" y="7.5" width="17" height="12" rx="1"/><path d="M9 7.5V5.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M3.5 12.5h17"/>',
-  },
 ];
 ---
 
