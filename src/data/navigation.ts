@@ -20,12 +20,12 @@ const ready = (links: Link[]) => links.filter((link) => isReady(link.href));
 
 export const mainNav = ready([
   { label: 'Paid ads', href: '/paid-ads/' },
-  { label: 'SEO, AEO & GEO', href: '/seo-case-studies/' },
+  { label: 'SEO/AEO/GEO', href: '/seo-case-studies/' },
   { label: 'About', href: '/about/' },
 ]);
 
 export const footerNav = ready([
   { label: 'Paid ads case studies', href: '/paid-ads/' },
-  { label: 'SEO case studies', href: '/seo-case-studies/' },
+  { label: 'SEO/AEO/GEO case studies', href: '/seo-case-studies/' },
   { label: 'About', href: '/about/' },
 ]);

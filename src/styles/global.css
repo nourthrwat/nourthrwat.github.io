@@ -492,6 +492,7 @@ html.motion{scroll-behavior:auto}
 .section_cta.is-short .cta_component{padding-block:0}
 .section_cta.is-short .cta_heading{grid-column:1 / span 9;max-width:none;font-size:72px;line-height:1}
 .section_cta.is-short .cta_actions{grid-column:10 / span 3}
+@media (max-width: 1199px){.section_cta.is-short .cta_heading{grid-column:1 / span 8;font-size:60px}.section_cta.is-short .cta_actions{grid-column:9 / span 4}}
 @media (max-width: 991px){.section_cta.is-short .cta_heading,.section_cta.is-short .cta_actions{grid-column:1 / -1}.section_cta.is-short .cta_heading{font-size:64px}}
 @media (max-width: 767px){.section_cta.is-short .cta_heading{font-size:44px;line-height:1.04}}
 @media (max-width: 479px){.section_cta.is-short .cta_heading{font-size:38px}}

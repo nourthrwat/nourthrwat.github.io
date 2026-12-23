@@ -67,7 +67,7 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'SEO case studies', item: list },
+      { '@type': 'ListItem', position: 2, name: 'SEO/AEO/GEO case studies', item: list },
       { '@type': 'ListItem', position: 3, name: data.line, item: url },
     ],
   },
@@ -79,7 +79,7 @@ const schema = [
     <div class="padding-global">
       <div class="container-large">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/seo-case-studies/">SEO case studies</a>
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/seo-case-studies/">SEO/AEO/GEO case studies</a>
         </nav>
         <h1 class="case-hero_title"><Words text={data.title} /></h1>
         <div class="case-hero_stat">
@@ -158,7 +158,7 @@ const schema = [
       <div class="container-large">
         <div class="related_head">
           <h2 class="related_title" id="related-title" data-words><Words text="Related case studies" /></h2>
-          <a class="text-link" href="/seo-case-studies/">All SEO case studies →</a>
+          <a class="text-link" href="/seo-case-studies/">All SEO/AEO/GEO case studies →</a>
         </div>
         <div class="cs-grid">{related.map((item, index) => <CaseCard study={item} index={index} />)}</div>
       </div>

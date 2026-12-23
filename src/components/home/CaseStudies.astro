@@ -28,8 +28,8 @@ const seoStudies = (await getSeoCaseStudies()).filter(({ id }) => seo.includes(i
       </div>
       <div class="cases_group">
         <div class="cases_group-head">
-          <h3 class="heading-style-h4">SEO</h3>
-          <a class="text-link" href="/seo-case-studies/">All SEO case studies →</a>
+          <h3 class="heading-style-h4">SEO/AEO/GEO</h3>
+          <a class="text-link" href="/seo-case-studies/">All SEO/AEO/GEO case studies →</a>
         </div>
         <div class="cs-grid">{seoStudies.map((study, index) => <CaseCard {study} {index} headingLevel="h4" />)}</div>
       </div>

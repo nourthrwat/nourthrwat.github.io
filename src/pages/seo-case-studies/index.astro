@@ -21,7 +21,7 @@ const schema = [
     '@type': 'CollectionPage',
     '@id': url,
     url,
-    name: 'SEO case studies',
+    name: 'SEO/AEO/GEO case studies',
     isPartOf: { '@id': `${site.url}/#website` },
     about: { '@id': `${site.url}/#person` },
     mainEntity: {
@@ -38,24 +38,24 @@ const schema = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-      { '@type': 'ListItem', position: 2, name: 'SEO case studies', item: url },
+      { '@type': 'ListItem', position: 2, name: 'SEO/AEO/GEO case studies', item: url },
     ],
   },
 ];
 ---
 
 <BaseLayout
-  title="SEO case studies with real numbers · Nour"
-  description={`${studies.length} SEO case studies from Saudi Arabia, Kuwait, the UAE and beyond: the problem, the work, the results and what I would do differently.`}
+  title="SEO/AEO/GEO case studies with real numbers · Nour"
+  description={`${studies.length} SEO/AEO/GEO case studies from Saudi Arabia, Kuwait, the UAE and beyond: the problem, the work, the results and what I would do differently.`}
   schema={schema}
 >
   <section class="list-hero">
     <div class="padding-global">
       <div class="container-large">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">SEO case studies</span>
+          <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">SEO/AEO/GEO case studies</span>
         </nav>
-        <h1 class="list-hero_title"><Words text="SEO case studies" /></h1>
+        <h1 class="list-hero_title"><Words text="SEO/AEO/GEO case studies" /></h1>
         <p class="list-hero_intro">
           {studies.length} projects, most of them Arabic websites in the Gulf. Each one shows the problem, the work and the
           numbers, including the ones that moved the wrong way.
@@ -73,7 +73,7 @@ const schema = [
     </div>
   </section>
 
-  <section class="list-grid-section" aria-label="SEO case studies">
+  <section class="list-grid-section" aria-label="SEO/AEO/GEO case studies">
     <div class="padding-global">
       <div class="container-large">
         <div class="cs-grid">
