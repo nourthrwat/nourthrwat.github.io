@@ -23,7 +23,7 @@ export const site = {
 
   /** Used by the WhatsApp links on the /paid-ads/ pages. */
   paidAdsMessage: "Hi Nour, I saw your paid ads case studies and I'd like to talk about my campaigns.",
-  /** Shown in the footer of every page once filled in. */
+  /** Adds "Email me" to the menu and footer of every page once filled in. */
   email: '',
 
   /** Web3Forms key. It is public by design: it only lets the form on /contact/ send you an email. */

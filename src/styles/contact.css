@@ -38,6 +38,9 @@
 .field_select svg{position:absolute;right:16px;top:20px;width:16px;height:16px;pointer-events:none}
 .field_row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px}
 
+fieldset.field{padding:0;border:0;margin-inline:0;margin-bottom:0}
+legend.field_label{padding:0}
+fieldset.field .choices{margin-top:4px}
 .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
 .choice{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1px solid var(--silver-dark);border-radius:2px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color 240ms var(--ease),border-color 240ms var(--ease)}
 .choice:hover{border-color:var(--ink)}

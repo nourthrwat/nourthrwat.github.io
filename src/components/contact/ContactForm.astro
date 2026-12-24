@@ -68,7 +68,15 @@ const countries = [
       </div>
     </div>
     <div class="reveal" data-no-website>
-      <div class="reveal_inner"><p class="form_note">That's fine. We can start without one.</p></div>
+      <div class="reveal_inner">
+        <fieldset class="field">
+          <legend class="field_label">Would you like to have one built?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="wants_website" value="Yes" /><span>Yes, I'm interested</span></label>
+            <label class="choice"><input type="radio" name="wants_website" value="No" /><span>Not now</span></label>
+          </div>
+        </fieldset>
+      </div>
     </div>
   </fieldset>
 
@@ -194,6 +202,8 @@ const countries = [
         if (!answer) return fail('Choose yes or no to continue.', find('[name="has_website"]'));
         if (answer === 'Yes' && !/^[^\s/@]+\.[^\s/@.]{2,}([/?#]\S*)?$/.test(tidyWebsite()))
           return fail('Add your website address, for example yourbusiness.com.', website);
+        if (answer === 'No' && !chosen('wants_website'))
+          return fail('Tell me if you would like a website.', find('[name="wants_website"]'));
         return true;
       }
       if (step === 2) return Boolean(name.value.trim()) || fail(name.dataset.error!, name);
@@ -210,7 +220,10 @@ const countries = [
       const lines = [
         `Hi Nour, I'm ${name.value.trim()}.`,
         say ? `I'm interested in ${say}.` : "I'm not sure yet which service I need.",
-        chosen('has_website') === 'Yes' ? `My website is ${tidyWebsite()} and I'd like the free audit.` : "I don't have a website yet.",
+        chosen('has_website') === 'Yes' ? `My website is ${tidyWebsite()} and I'd like the free audit.`
+          : chosen('wants_website') === 'Yes'
+            ? "I don't have a website yet and I'd like to have one built."
+            : "I don't have a website yet.",
       ];
       link.href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
       const first = name.value.trim().split(/\s+/)[0];
@@ -261,6 +274,7 @@ const countries = [
         name: name.value.trim(),
         service: service.value,
         website: hasWebsite ? tidyWebsite() : 'No website yet',
+        ...(hasWebsite ? {} : { wants_a_website: chosen('wants_website') }),
         contact_by: chosen('contact_by'),
         ...(byEmail ? { email: email.value.trim() } : { whatsapp: fullPhone(), whatsapp_link: `https://wa.me/${fullPhone().slice(1)}` }),
       };
