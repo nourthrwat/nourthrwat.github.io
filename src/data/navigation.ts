@@ -27,5 +27,6 @@ export const mainNav = ready([
 export const footerNav = ready([
   { label: 'Paid ads case studies', href: '/paid-ads/' },
   { label: 'SEO/AEO/GEO case studies', href: '/seo-case-studies/' },
+  { label: 'Contact', href: '/contact/' },
   { label: 'About', href: '/about/' },
 ]);

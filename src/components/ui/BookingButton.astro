@@ -1,16 +1,16 @@
 ---
 import Icon from './Icon.astro';
-import { bookingHref, site, whatsappUrl } from '../../data/site';
+import { bookingHref } from '../../data/site';
 
 interface Props {
   label?: string;
   class?: string;
-  /** WhatsApp message, used while there is no booking link. */
-  message?: string;
+  /** Service to choose in advance on the contact form. */
+  service?: 'paid-ads' | 'seo';
 }
 
-const { label = 'Get a free 30-minute call', class: className = '', message } = Astro.props;
-const href = (message && !site.bookingUrl && whatsappUrl(message)) || bookingHref;
+const { label = 'Get a free 30-minute call', class: className = '', service } = Astro.props;
+const href = service && bookingHref === '/contact/' ? `${bookingHref}?service=${service}` : bookingHref;
 const external = href.startsWith('http');
 ---
 

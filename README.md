@@ -24,7 +24,7 @@ If you connect a domain here, your other GitHub Pages projects (such as Nina) mo
 
 ## Settings
 
-Links and contact details are in `src/data/site.ts`. The call buttons open WhatsApp until you add a Calendly link as `bookingUrl`.
+Links and contact details are in `src/data/site.ts`. The call buttons open the contact form until you add a Calendly link as `bookingUrl`.
 
 ## Common updates
 
@@ -45,6 +45,10 @@ Links and contact details are in `src/data/site.ts`. The call buttons open Whats
 Copy a file in `src/content/seo-case-studies/`. The file name becomes the address. The page, its card, the filter count, the charts and the sitemap entry are all made from that one file.
 
 Charts come in three types: `bars`, `horizontal` and `compare`. Change the numbers and the chart redraws itself.
+
+### Contact form
+
+The form on `/contact/` is in `src/components/contact/ContactForm.astro`. Answers arrive by email through Web3Forms. The key is `formKey` in `src/data/site.ts`. Every call button opens this page until `bookingUrl` is filled in.
 
 ### Paid ads pages
 

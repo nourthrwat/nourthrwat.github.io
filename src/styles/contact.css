@@ -1,0 +1,112 @@
+/* Contact page and its form. Tokens come from global.css. */
+.contact{padding-block:96px 128px}
+.contact_layout{align-items:start}
+.contact_intro{grid-column:1 / span 5}
+.contact_heading{margin-top:0}
+.contact_steps{margin-top:56px;border-top:1px solid var(--border)}
+.contact_step{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid var(--border)}
+.contact_step-number{padding-top:4px;font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:0.08em;color:var(--ink-soft)}
+.contact_step-title{display:block;font-weight:500}
+.contact_step-text{display:block;font-size:15px;line-height:1.55;color:var(--ink-soft)}
+.contact_form{grid-column:7 / span 6;min-width:0}
+
+.form,.form_done{display:flex;flex-direction:column;min-height:480px;padding:40px;border:1px solid var(--border);border-radius:4px;background:var(--white);scroll-margin-top:88px}
+.form[hidden],.form_done[hidden]{display:none}
+.form_trap{display:none}
+.form_progress{display:flex;flex-direction:column;gap:12px;margin-bottom:40px}
+.form_progress[hidden]{display:none}
+.form_count{font-family:var(--font-mono);font-size:12px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft)}
+.form_bar{display:block;height:2px;background:var(--border)}
+.form_bar-fill{display:block;height:100%;background:var(--accent-strong);transform:scaleX(var(--progress,0.25));transform-origin:0 50%;transition:transform 600ms cubic-bezier(0.16,1,0.3,1)}
+.form_step{min-width:0;margin:0;padding:0;border:0}
+.form_step + .form_step{margin-top:40px}
+.is-ready .form_step + .form_step{margin-top:0}
+.form_step[hidden]{display:none}
+.form_title{padding:0;font-size:32px;line-height:1.18;font-weight:500;letter-spacing:-0.02em;overflow-wrap:anywhere}
+.form_help{margin-top:12px;max-width:48ch;color:var(--ink-soft)}
+.form_help strong{font-weight:500;color:var(--ink)}
+.form_note{padding:14px 16px;border-left:2px solid var(--accent-strong);background:var(--surface);font-size:15px;line-height:1.5;color:var(--on-accent-soft)}
+
+.field{min-width:0;margin-top:28px}
+.field_label{display:block;margin-bottom:8px;font-size:15px;font-weight:500}
+.field_input{display:block;width:100%;height:56px;padding:0 16px;background:var(--white);border:1px solid var(--silver-dark);border-radius:2px;color:var(--ink);font:400 17px/1.2 var(--font-sans);transition:border-color 240ms var(--ease)}
+.field_input::placeholder{color:var(--silver-dark);opacity:1}
+.field_input:hover,.field_input:focus{border-color:var(--ink)}
+.field_input[aria-invalid]{border-color:#b3261e}
+.field_select{position:relative;display:block}
+.field_select select{padding-right:44px;appearance:none;cursor:pointer;text-overflow:ellipsis}
+.field_select svg{position:absolute;right:16px;top:20px;width:16px;height:16px;pointer-events:none}
+.field_row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px}
+
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:28px}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:1px solid var(--silver-dark);border-radius:2px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color 240ms var(--ease),border-color 240ms var(--ease)}
+.choice:hover{border-color:var(--ink)}
+.choice:has(:checked){background:var(--surface);border-color:var(--ink)}
+.choice:has(:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.choice input{flex:none;display:grid;place-content:center;width:20px;height:20px;margin:0;appearance:none;border:1px solid var(--silver-dark);border-radius:999px;background:var(--white);outline:0;cursor:pointer}
+.choice input::before{content:"";width:10px;height:10px;border-radius:999px;background:var(--accent-strong);transform:scale(0);transition:transform 320ms cubic-bezier(0.16,1,0.3,1)}
+.choice input:checked{border-color:var(--accent-strong)}
+.choice input:checked::before{transform:none}
+
+/* fields that open under an answer */
+.is-ready .reveal{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 480ms cubic-bezier(0.16,1,0.3,1),opacity 320ms ease}
+.is-ready .reveal.is-open{grid-template-rows:1fr;opacity:1}
+.reveal_inner{min-height:0}
+.is-ready .reveal_inner{overflow:hidden;margin-inline:-6px;padding-inline:6px}
+.is-ready .reveal.is-open .reveal_inner{padding-bottom:6px}
+.reveal .form_note{margin-top:20px}
+.form:not(.is-ready) [data-no-website]{display:none}
+
+.form_whatsapp .button{margin-top:24px}
+.form_whatsapp .form_note{margin-top:16px}
+.form_or{display:flex;align-items:center;gap:16px;margin-top:32px;font-size:15px;color:var(--ink-soft)}
+.form_or::after{content:"";flex:1;height:1px;background:var(--border)}
+.form_or + .choices,.form_whatsapp + .choices{margin-top:16px}
+.form_step .field_row .field,.form_step [data-email] .field{margin-top:20px}
+
+.form_error{color:#b3261e;font-size:15px;line-height:1.5;font-weight:500}
+.form_error:not(:empty){margin-top:16px}
+.form_actions{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:32px}
+.form_actions .button{margin-left:auto;cursor:pointer}
+.form_actions .button:disabled{opacity:0.6;cursor:progress}
+.form_back{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 16px/1 var(--font-sans);cursor:pointer}
+.form_back:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.form_privacy{margin-top:20px;font-size:13px;line-height:1.45;color:var(--ink-soft)}
+.form_done{justify-content:center}
+.form_done .form_title{margin-top:16px;font-size:48px;line-height:1.08}
+.form_done .form_help{font-size:20px;overflow-wrap:anywhere}
+
+/* each question slides in from the side you are moving towards */
+.motion .is-ready .form_step:not([hidden]){animation:step-in 640ms cubic-bezier(0.16,1,0.3,1)}
+.motion .is-ready[data-direction="back"] .form_step:not([hidden]){--from:-32px}
+.motion .form_done:not([hidden]){animation:step-in 640ms cubic-bezier(0.16,1,0.3,1)}
+@keyframes step-in{from{opacity:0;transform:translateX(var(--from,32px))}}
+
+@media (max-width: 991px){
+  .contact{padding-block:72px 112px}
+  /* the form comes straight after the heading */
+  .contact_intro{display:contents}
+  .contact_heading,.contact_steps,.contact_form{grid-column:1 / -1}
+  .contact_heading{max-width:none}
+  .contact_form{margin-top:48px}
+  .contact_steps{order:1}
+}
+@media (max-width: 767px){
+  .contact{padding-block:40px 96px}
+  .contact_steps{margin-top:48px}
+  .contact_step{padding:14px 0}
+  .contact_form{margin-top:32px}
+  /* the form has its own WhatsApp button, and this one would cover Continue */
+  body:has(.contact) .wa_component{display:none}
+  .form,.form_done{min-height:440px;padding:24px 20px;scroll-margin-top:80px}
+  .form_progress{margin-bottom:32px}
+  .form_title{font-size:26px}
+  .form_done .form_title{font-size:36px}
+  .form_whatsapp .button{width:100%}
+}
+@media (max-width: 479px){
+  .choices{gap:8px}
+  .choice{padding:12px;gap:10px;font-size:16px}
+  .field_row{grid-template-columns:1fr;gap:0}
+}
+@media (max-width: 359px){.form_actions .button{padding-inline:16px}}

@@ -1,0 +1,319 @@
+---
+/**
+ * The form on /contact/, one question at a time. Answers arrive by email through Web3Forms,
+ * or on WhatsApp if the visitor chooses that. Without JavaScript it is one ordinary form.
+ */
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+
+const services = [
+  { id: 'paid-ads', label: 'Paid ads (Meta, Google, TikTok)', say: 'paid ads' },
+  { id: 'seo', label: 'SEO/AEO/GEO', say: 'SEO/AEO/GEO' },
+  { id: 'both', label: 'Both', say: 'paid ads and SEO/AEO/GEO' },
+  { id: 'not-sure', label: "I'm not sure yet", say: '' },
+];
+
+/** `zones` picks the visitor's country in advance from their time zone. */
+const countries = [
+  { name: 'Egypt', code: '20', zones: 'Africa/Cairo' },
+  { name: 'Saudi Arabia', code: '966', zones: 'Asia/Riyadh' },
+  { name: 'UAE', code: '971', zones: 'Asia/Dubai' },
+  { name: 'Kuwait', code: '965', zones: 'Asia/Kuwait' },
+  { name: 'Qatar', code: '974', zones: 'Asia/Qatar' },
+  { name: 'Bahrain', code: '973', zones: 'Asia/Bahrain' },
+  { name: 'Oman', code: '968', zones: 'Asia/Muscat' },
+  { name: 'Jordan', code: '962', zones: 'Asia/Amman' },
+  { name: 'UK', code: '44', zones: 'Europe/London' },
+  { name: 'US and Canada', code: '1', zones: 'America/New_York America/Chicago America/Denver America/Los_Angeles America/Toronto' },
+];
+---
+
+<form class="form" action="https://api.web3forms.com/submit" method="POST" novalidate data-whatsapp={site.whatsappNumber}>
+  <input type="hidden" name="access_key" value={site.formKey} />
+  <input type="hidden" name="subject" value="New enquiry from your website" />
+  <input class="form_trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <div class="form_progress" hidden>
+    <p class="form_count" aria-live="polite">Step <span data-current>1</span> of 4</p>
+    <span class="form_bar" aria-hidden="true"><span class="form_bar-fill"></span></span>
+  </div>
+
+  <fieldset class="form_step" data-step>
+    <legend class="form_title" tabindex="-1">What do you need help with?</legend>
+    <div class="field">
+      <label class="field_label" for="service">Service</label>
+      <span class="field_select">
+        <select class="field_input" id="service" name="service" required data-error="Choose a service to continue.">
+          <option value="">Choose a service</option>
+          {services.map(({ id, label, say }) => <option value={label} data-id={id} data-say={say}>{label}</option>)}
+        </select>
+        <Icon size={16} paths='<path d="M4 6l4 4 4-4"/>' />
+      </span>
+    </div>
+  </fieldset>
+
+  <fieldset class="form_step" data-step>
+    <legend class="form_title" tabindex="-1">Does your business have a website?</legend>
+    <p class="form_help">I ask because I'll do a <strong>free audit</strong> of it, so you know what is costing you customers.</p>
+    <div class="choices" data-error="Choose yes or no to continue.">
+      <label class="choice"><input type="radio" name="has_website" value="Yes" /><span>Yes, I have one</span></label>
+      <label class="choice"><input type="radio" name="has_website" value="No" /><span>Not yet</span></label>
+    </div>
+    <div class="reveal" data-website>
+      <div class="reveal_inner">
+        <div class="field">
+          <label class="field_label" for="website">Website address</label>
+          <input class="field_input" id="website" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" />
+        </div>
+      </div>
+    </div>
+    <div class="reveal" data-no-website>
+      <div class="reveal_inner"><p class="form_note">That's fine. We can start without one.</p></div>
+    </div>
+  </fieldset>
+
+  <fieldset class="form_step" data-step>
+    <legend class="form_title" tabindex="-1">What's your name?</legend>
+    <div class="field">
+      <label class="field_label" for="name">Name</label>
+      <input class="field_input" id="name" name="name" type="text" autocomplete="name" maxlength="80" required data-error="Add your name to continue." />
+    </div>
+  </fieldset>
+
+  <fieldset class="form_step" data-step>
+    <legend class="form_title" tabindex="-1">How should we talk<span data-name></span>?</legend>
+    <div class="form_whatsapp" hidden>
+      <p class="form_help">The quickest way is WhatsApp. Your answers are already written in the message, you only press send.</p>
+      <a class="button" data-whatsapp-link target="_blank" rel="noopener">Send it on WhatsApp</a>
+      <p class="form_note" data-whatsapp-opened role="status" hidden>
+        WhatsApp is open in a new tab. Press send there so your message reaches me.
+      </p>
+      <p class="form_or"><span>Can't message now? I'll contact you</span></p>
+    </div>
+    <div class="choices" data-contact-choice>
+      <label class="choice"><input type="radio" name="contact_by" value="WhatsApp" checked /><span>On WhatsApp</span></label>
+      <label class="choice"><input type="radio" name="contact_by" value="Email" /><span>By email</span></label>
+    </div>
+    <div class="reveal is-open" data-phone>
+      <div class="reveal_inner">
+        <div class="field_row">
+          <div class="field">
+            <label class="field_label" for="country">Country code</label>
+            <span class="field_select">
+              <select class="field_input" id="country" name="country_code" autocomplete="off">
+                {countries.map(({ name, code, zones }) => <option value={`+${code}`} data-zones={zones}>{name} +{code}</option>)}
+                <option value="">Another country</option>
+              </select>
+              <Icon size={16} paths='<path d="M4 6l4 4 4-4"/>' />
+            </span>
+          </div>
+          <div class="field">
+            <label class="field_label" for="phone">WhatsApp number</label>
+            <input class="field_input" id="phone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" data-email>
+      <div class="reveal_inner">
+        <div class="field">
+          <label class="field_label" for="email">Email</label>
+          <input class="field_input" id="email" name="email" type="email" inputmode="email" autocomplete="email" />
+        </div>
+      </div>
+    </div>
+  </fieldset>
+
+  <p class="form_error" role="alert"></p>
+
+  <div class="form_actions">
+    <button class="form_back" type="button" hidden>← Back</button>
+    <button class="button" type="submit" data-next>Send my details</button>
+  </div>
+  <p class="form_privacy">I use your details only to reply to you.</p>
+</form>
+
+<div class="form_done" tabindex="-1" hidden>
+  <p class="form_count">Sent</p>
+  <h2 class="form_title">Thank you<span data-name></span>.</h2>
+  <p class="form_help" data-done-text></p>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.form');
+
+  if (form) {
+    const find = <T extends HTMLElement>(selector: string) => form.querySelector<T>(selector)!;
+    const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+    const service = find<HTMLSelectElement>('#service');
+    const website = find<HTMLInputElement>('#website');
+    const name = find<HTMLInputElement>('#name');
+    const country = find<HTMLSelectElement>('#country');
+    const phone = find<HTMLInputElement>('#phone');
+    const email = find<HTMLInputElement>('#email');
+    const error = find('.form_error');
+    const back = find<HTMLButtonElement>('.form_back');
+    const next = find<HTMLButtonElement>('[data-next]');
+    const link = find<HTMLAnchorElement>('[data-whatsapp-link]');
+    const last = steps.length - 1;
+    let step = 0;
+
+    const chosen = (group: string) => form.querySelector<HTMLInputElement>(`[name="${group}"]:checked`)?.value ?? '';
+    const tidyWebsite = () => website.value.trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
+    /** Number with its country code, or '' if it can't be right. */
+    const fullPhone = () => {
+      // Arabic digits become ordinary digits.
+      const typed = phone.value.replace(/[٠-٩۰-۹]/g, (digit) => String(digit.charCodeAt(0) & 15)).trim();
+      if (/[^\d\s()+.-]/.test(typed)) return '';
+      const digits = typed.replace(/\D/g, '');
+      const code = country.value.slice(1);
+      let full = digits;
+      if (typed.startsWith('+')) full = digits;
+      else if (digits.startsWith('00')) full = digits.slice(2);
+      else if (!code) return '';
+      else full = digits.startsWith(code) && digits.length > 10 ? digits : code + digits.replace(/^0/, '');
+      return full.length >= 10 && full.length <= 15 ? `+${full}` : '';
+    };
+
+    const fail = (message: string, field?: HTMLElement) => {
+      error.textContent = message;
+      field?.setAttribute('aria-invalid', 'true');
+      field?.focus();
+      return false;
+    };
+    const clear = () => {
+      error.textContent = '';
+      form.querySelectorAll('[aria-invalid]').forEach((field) => field.removeAttribute('aria-invalid'));
+    };
+
+    const isValid = () => {
+      clear();
+      if (step === 0) return Boolean(service.value) || fail(service.dataset.error!, service);
+      if (step === 1) {
+        const answer = chosen('has_website');
+        if (!answer) return fail('Choose yes or no to continue.', find('[name="has_website"]'));
+        if (answer === 'Yes' && !/^[^\s/@]+\.[^\s/@.]{2,}([/?#]\S*)?$/.test(tidyWebsite()))
+          return fail('Add your website address, for example yourbusiness.com.', website);
+        return true;
+      }
+      if (step === 2) return Boolean(name.value.trim()) || fail(name.dataset.error!, name);
+      if (chosen('contact_by') === 'Email')
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()) || fail('Check your email address.', email);
+      return (
+        Boolean(fullPhone()) ||
+        fail(country.value ? 'Check your WhatsApp number.' : 'Add your number with the country code, for example +49 151 23456789.', phone)
+      );
+    };
+
+    const updateMessage = () => {
+      const { say } = service.selectedOptions[0].dataset;
+      const lines = [
+        `Hi Nour, I'm ${name.value.trim()}.`,
+        say ? `I'm interested in ${say}.` : "I'm not sure yet which service I need.",
+        chosen('has_website') === 'Yes' ? `My website is ${tidyWebsite()} and I'd like the free audit.` : "I don't have a website yet.",
+      ];
+      link.href = `https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`;
+      const first = name.value.trim().split(/\s+/)[0];
+      document.querySelectorAll('[data-name]').forEach((element) => (element.textContent = first ? `, ${first}` : ''));
+    };
+
+    const show = (index: number, focus = true) => {
+      form.dataset.direction = index < step ? 'back' : 'next';
+      step = index;
+      clear();
+      if (step === last) updateMessage();
+      steps.forEach((element, position) => (element.hidden = position !== step));
+      find('[data-current]').textContent = String(step + 1);
+      form.style.setProperty('--progress', String((step + 1) / steps.length));
+      back.hidden = step === 0;
+      next.textContent = step === last ? 'Send my details' : 'Continue';
+      next.classList.toggle('is-secondary', step === last);
+      if (focus) {
+        steps[step].querySelector<HTMLElement>('.form_title')!.focus({ preventScroll: true });
+        if (form.getBoundingClientRect().top < 64) form.scrollIntoView({ block: 'start' });
+      }
+    };
+
+    /** Opens the fields that belong to an answer and keeps the others out of reach. */
+    const toggle = (selector: string, open: boolean) => {
+      const element = find(selector);
+      element.classList.toggle('is-open', open);
+      element.inert = !open;
+    };
+    const updateFields = () => {
+      toggle('[data-website]', chosen('has_website') === 'Yes');
+      toggle('[data-no-website]', chosen('has_website') === 'No');
+      toggle('[data-phone]', chosen('contact_by') === 'WhatsApp');
+      toggle('[data-email]', chosen('contact_by') === 'Email');
+      phone.placeholder = country.value ? '' : '+49 151 23456789';
+    };
+
+    const send = async () => {
+      next.disabled = true;
+      back.disabled = true;
+      next.textContent = 'Sending…';
+      const byEmail = chosen('contact_by') === 'Email';
+      const hasWebsite = chosen('has_website') === 'Yes';
+      const data: Record<string, unknown> = {
+        access_key: find<HTMLInputElement>('[name="access_key"]').value,
+        botcheck: find<HTMLInputElement>('[name="botcheck"]').checked,
+        subject: `New enquiry: ${name.value.trim()}, ${service.value}`,
+        name: name.value.trim(),
+        service: service.value,
+        website: hasWebsite ? tidyWebsite() : 'No website yet',
+        contact_by: chosen('contact_by'),
+        ...(byEmail ? { email: email.value.trim() } : { whatsapp: fullPhone(), whatsapp_link: `https://wa.me/${fullPhone().slice(1)}` }),
+      };
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(20_000),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error('not sent');
+        const done = document.querySelector<HTMLElement>('.form_done')!;
+        done.querySelector('[data-done-text]')!.textContent =
+          `I'll contact you ${byEmail ? `at ${email.value.trim()}` : `on WhatsApp at ${fullPhone()}`}` +
+          (hasWebsite ? ' after I look at your website.' : '.');
+        form.hidden = true;
+        done.hidden = false;
+        done.focus({ preventScroll: true });
+        if (done.getBoundingClientRect().top < 64) done.scrollIntoView({ block: 'start' });
+      } catch {
+        next.textContent = 'Try again';
+        fail("Your details didn't send. Try again, or send them on WhatsApp with the button above.");
+      }
+      next.disabled = false;
+      back.disabled = false;
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (next.disabled || !isValid()) return;
+      if (step < last) show(step + 1);
+      else send();
+    });
+    form.addEventListener('change', () => {
+      clear();
+      updateFields();
+    });
+    form.addEventListener('input', clear);
+    back.addEventListener('click', () => show(step - 1));
+    link.addEventListener('click', () => (find('[data-whatsapp-opened]').hidden = false));
+
+    // ---- set up
+    const wanted = new URLSearchParams(location.search).get('service');
+    const option = [...service.options].find(({ dataset }) => dataset.id && dataset.id === wanted);
+    if (option && !service.value) option.selected = true;
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const home = [...country.options].find(({ dataset }) => dataset.zones?.split(' ').includes(zone));
+    if (home) home.selected = true;
+    find('.form_progress').hidden = false;
+    find('.form_whatsapp').hidden = !form.dataset.whatsapp;
+    form.classList.add('is-ready');
+    updateFields();
+    show(0, false);
+  }
+</script>

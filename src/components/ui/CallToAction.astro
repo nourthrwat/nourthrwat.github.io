@@ -5,10 +5,10 @@ import BookingButton from './BookingButton.astro';
 interface Props {
   /** One-line version for inner pages. */
   short?: boolean;
-  message?: string;
+  service?: 'paid-ads' | 'seo';
 }
 
-const { short = false, message } = Astro.props;
+const { short = false, service } = Astro.props;
 ---
 
 <section class:list={['section_cta', { 'is-short': short }]} id="free-call">
@@ -24,7 +24,7 @@ const { short = false, message } = Astro.props;
         </p>}
         <div class="cta_actions" data-reveal style="--i:1">
           <div class="cta_group">
-            <BookingButton class="is-inverse" {message} />
+            <BookingButton class="is-inverse" {service} />
             <p class="cta_note">Free · 30 minutes · No commitment</p>
           </div>
         </div>

@@ -1,0 +1,41 @@
+---
+import '../styles/contact.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/contact/ContactForm.astro';
+import Words from '../components/ui/Words.astro';
+
+const steps = [
+  { title: 'You answer 4 short questions', text: 'It takes about a minute.' },
+  { title: 'I look at your business', text: 'If you have a website, I do a free audit of it.' },
+  { title: 'We talk', text: 'You hear what I found and what I would do first.' },
+];
+---
+
+<BaseLayout
+  title="Contact · Nour"
+  description="Tell me what you need help with. If you have a website, I'll do a free audit of it before we talk."
+>
+  <section class="contact">
+    <div class="padding-global">
+      <div class="container-large grid-12 contact_layout">
+        <div class="contact_intro">
+          <h1 class="page-header_heading contact_heading"><Words text="Let's talk about your *business*." /></h1>
+          <ol class="contact_steps">
+            {
+              steps.map(({ title, text }, index) => (
+                <li class="contact_step" data-reveal style={`--i:${index}`}>
+                  <span class="contact_step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span class="contact_step-title">{title}</span>
+                    <span class="contact_step-text">{text}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div class="contact_form"><ContactForm /></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

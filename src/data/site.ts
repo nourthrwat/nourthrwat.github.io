@@ -14,7 +14,7 @@ export const site = {
   description:
     'I help businesses get more customers from Meta and Google Ads, Google search and AI answers, in Arabic and English.',
 
-  /** Calendly link. While empty, the call buttons go to WhatsApp, or to the call section if that is empty too. */
+  /** Calendly link. While empty, the call buttons go to the form on /contact/. */
   bookingUrl: '',
   /** International format, digits only, e.g. 201234567890 */
   whatsappNumber: '201200417308',
@@ -25,6 +25,9 @@ export const site = {
   paidAdsMessage: "Hi Nour, I saw your paid ads case studies and I'd like to talk about my campaigns.",
   /** Shown in the footer of every page once filled in. */
   email: '',
+
+  /** Web3Forms key. It is public by design: it only lets the form on /contact/ send you an email. */
+  formKey: '1f2798fa-d18e-426f-8ede-45978d1742c9',
 
   linkedin: 'https://www.linkedin.com/in/nour-thrwat-567a5b202/',
 };
@@ -37,7 +40,7 @@ export const whatsappUrl = (message = '') =>
     ? `https://wa.me/${site.whatsappNumber}${message ? `?text=${encodeURIComponent(message)}` : ''}`
     : '';
 
-export const bookingHref = site.bookingUrl || whatsappUrl(site.whatsappMessage) || '/#free-call';
+export const bookingHref = site.bookingUrl || '/contact/';
 
 export function missingSettings() {
   return [
